@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>PROJECT UNKNOWN</title>
+<style>
+:root {
+  --red:#ff304f;
+  --bg:#08090d;
+  --panel:#12151d;
+  --text:#f3f4f8;
+  --muted:#9299a9;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% -20%,#4b1425 0%,transparent 55%),
+ var(--bg);
+ color:var(--text);font-family:Arial,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background-image:linear-gradient(#ffffff05 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff05 1px,transparent 1px);
+ background-size:40px 40px;mask-image:linear-gradient(to bottom,black,transparent);
+}
+header{
+ position:sticky;top:0;z-index:5;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 5%;background:#090a0ddd;
+ backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;
+}
+.logo{font-weight:900;letter-spacing:2px}
+.logo span{color:var(--red)}
+.status{font-size:11px;color:#67e6a1;letter-spacing:1px}
+main{width:min(1050px,92%);margin:auto;padding:45px 0 80px}
+.hero{text-align:center;padding:35px 0 40px}
+.eyebrow{color:var(--red);letter-spacing:4px;font-size:11px}
+h1{font-size:clamp(35px,8vw,68px);margin:17px 0 10px;letter-spacing:3px}
+h1 span{color:var(--red);text-shadow:0 0 30px #ff304f88}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.7}
+.orb{
+ width:145px;height:145px;margin:30px auto;
+ border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 30%,#ff8595,#a40e30 30%,#260b19 70%);
+ box-shadow:0 0 35px #ff304f55,inset -15px -15px 30px #0009;
+ animation:float 4s ease-in-out infinite;
+}
+.orb span{font-size:49px;text-shadow:0 0 20px white}
+@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 35px}
+.stat,.panel,.mission{
+ background:linear-gradient(145deg,#191d28,#10121a);
+ border:1px solid #ffffff13;border-radius:17px;padding:19px;
+ box-shadow:0 12px 35px #0005;
+}
+.stat{text-align:center}
+.stat b{font-size:24px;color:var(--red)}
+.stat small{display:block;color:var(--muted);margin-top:7px}
+.section-title{font-size:13px;letter-spacing:2px;color:#aeb4c3;margin:35px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mission{
+ cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;
+ position:relative;overflow:hidden;
+}
+.mission:active,.btn:active{transform:scale(.96) translateY(2px)}
+.mission:hover{transform:translateY(-4px);border-color:#ff304f88;box-shadow:0 12px 35px #ff304f18}
+.mission .symbol{font-size:27px;margin-bottom:12px}
+.mission h3{margin:0 0 8px;font-size:16px}
+.mission p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.btn{
+ border:1px solid #ff526b88;color:white;
+ background:linear-gradient(135deg,#e51e42,#8f102a);
+ padding:14px 20px;border-radius:11px;font-weight:bold;
+ cursor:pointer;transition:.2s;box-shadow:0 5px 22px #ff304f30;
+}
+.btn:hover{filter:brightness(1.2)}
+.btn.secondary{background:#ffffff08;border-color:#ffffff20;box-shadow:none}
+.panel{margin-top:20px}
+.panel h2{font-size:18px}
+.panel p{color:var(--muted);font-size:14px;line-height:1.7}
+.hidden{display:none!important}
+input{
+ width:100%;padding:14px;background:#090b11;border:1px solid #ffffff25;
+ color:white;border-radius:10px;font-size:16px;margin:12px 0;
+}
+#message{min-height:24px;color:#ff7185;font-size:13px}
+footer{text-align:center;color:#626978;font-size:11px;padding:30px}
+@media(max-width:600px){
+ main{padding-top:25px}.grid{grid-template-columns:1fr}
+ .stats{gap:7px}.stat{padding:13px 5px}
+ .stat b{font-size:20px}.stat small{font-size:10px}
+ header{padding:15px 4%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">PROJECT <span>UNKNOWN</span></div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">CLASSIFIED NETWORK // 001</div>
+  <div class="orb"><span>?</span></div>
+  <h1>PROJECT <span>UNKNOWN</span></h1>
+  <div class="subtitle">Ты получил доступ к закрытой системе.<br>Неизвестно, кто её создал. Теперь всё зависит от тебя.</div>
+  <button class="btn" onclick="openCase()">НАЧАТЬ РАССЛЕДОВАНИЕ</button>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><b id="level">1</b><small>УРОВЕНЬ</small></div>
+  <div class="stat"><b id="xp">0</b><small>ОПЫТ XP</small></div>
+  <div class="stat"><b id="solved">0</b><small>ДЕЛА РЕШЕНЫ</small></div>
+ </section>
+
+ <div class="section-title">/// ЦЕНТР УПРАВЛЕНИЯ</div>
+ <section class="grid">
+  <div class="mission" onclick="openCase()">
+   <div class="symbol">🕵️</div><h3>Расследования</h3>
+   <p>Изучай дела и находи правильные ответы.</p>
+  </div>
+  <div class="mission" onclick="openCipher()">
+   <div class="symbol">🔐</div><h3>Шифры</h3>
+   <p>Расшифровывай секретные сообщения.</p>
+  </div>
+  <div class="mission" onclick="openArchive()">
+   <div class="symbol">📁</div><h3>Архив</h3>
+   <p>Твои найденные документы и открытия.</p>
+  </div>
+  <div class="mission" onclick="openProfile()">
+   <div class="symbol">🏆</div><h3>Профиль</h3>
+   <p>Уровень, опыт и достижения.</p>
+  </div>
+ </section>
+
+ <section id="workspace" class="panel hidden">
+  <div id="workContent"></div>
+ </section>
+</main>
+<footer>PROJECT UNKNOWN © 2026 // ALL SYSTEMS OPERATIONAL</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let xp=Number(localStorage.getItem('pu_xp')||0);
+let solved=Number(localStorage.getItem('pu_solved')||0);
+let archive=JSON.parse(localStorage.getItem('pu_archive')||'[]');
+let completed=JSON.parse(localStorage.getItem('pu_completed')||'[]');
+
+function update(){
+ $('xp').textContent=xp;
+ $('solved').textContent=solved;
+ $('level').textContent=Math.floor(xp/100)+1;
+ localStorage.setItem('pu_xp',xp);
+ localStorage.setItem('pu_solved',solved);
+ localStorage.setItem('pu_archive',JSON.stringify(archive));
+ localStorage.setItem('pu_completed',JSON.stringify(completed));
+}
+function show(html){
+ $('workspace').classList.remove('hidden');
+ $('workContent').innerHTML=html;
+ $('workspace').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function reward(id,title){
+ if(completed.includes(id))return 'Это дело уже решено.';
+ completed.push(id);solved++;xp+=50;
+ archive.push(title);update();return 'Верно! +50 XP. Дело добавлено в архив.';
+}
+function openCase(){
+ show(`<div class="eyebrow">CASE FILE // 001</div>
+ <h2>Исчезнувший сигнал</h2>
+ <p>Исследовательская станция отправила три сообщения:</p>
+ <p>08:00 — «Система работает»<br>08:05 — «Обнаружен неизвестный сигнал»<br>08:10 — «Необходимо проверить источник»</p>
+ <p><b>Вопрос:</b> Что произошло первым?</p>
+ <button class="btn secondary" onclick="caseAnswer(1)">Система работает</button>
+ <button class="btn secondary" onclick="caseAnswer(2)">Обнаружен сигнал</button>
+ <button class="btn secondary" onclick="caseAnswer(3)">Станция отключилась</button>
+ <p id="message"></p>`);
+}
+function caseAnswer(n){
+ if(n===1){
+ $('message').textContent=reward('case001','Исчезнувший сигнал');
+ }else{$('message').textContent='Неверно. Внимательно изучи временные отметки.';}
+}
+function openCipher(){
+ show(`<div class="eyebrow">ENCRYPTED MESSAGE // 001</div>
+ <h2>Секретный шифр</h2>
+ <p>Каждая буква заменена следующей буквой алфавита. Расшифруй слово:</p>
+ <h1 style="color:var(--red)">МБС</h1>
+ <input id="cipherInput" placeholder="Введи ответ..." autocomplete="off">
+ <button class="btn" onclick="checkCipher()">РАСШИФРОВАТЬ</button>
+ <p id="message"></p>`);
+}
+function checkCipher(){
+ let answer=$('cipherInput').value.trim().toLowerCase().replaceAll('ё','е');
+ if(answer==='лар'){
+  $('message').textContent=reward('cipher001','Секретный шифр');
+ }else{$('message').textContent='Попробуй ещё раз.';}
+}
+function openArchive(){
+ show(`<div class="eyebrow">CLASSIFIED DOCUMENTS</div><h2>Секретный архив</h2>
+ ${archive.length?archive.map(x=>'<p>📄 '+x+'</p>').join(''):'<p>Архив пока пуст. Реши первое дело, чтобы открыть документ.</p>'}`);
+}
+function openProfile(){
+ show(`<div class="eyebrow">AGENT PROFILE</div><h2>Твой профиль</h2>
+ <p>Уровень: ${Math.floor(xp/100)+1}</p><p>Опыт: ${xp} XP</p>
+ <p>Решено дел: ${solved}</p>
+ <p>До следующего уровня: ${100-xp%100} XP</p>`);
+}
+update();
+</script>
+</body>
+</html>
