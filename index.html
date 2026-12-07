@@ -4,1648 +4,436 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080b13">
-<title>PROJECT UNKNOWN 7.0</title>
+<meta name="theme-color" content="#090b12">
+<title>PROJECT UNKNOWN 8.0</title>
 <style>
-:root{
-  --bg:#080b13;--panel:#111a29;--panel2:#19263a;
-  --gold:#f3c45e;--blue:#54baff;--text:#edf4ff;
-  --muted:#92a2b9;--border:#30435d;--green:#5be0a0;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;
-  padding-bottom:80px;
-}
+body{margin:0;background:#090b12;color:#f4f5fa;font-family:Arial,sans-serif}
 button,input{font:inherit}
-button{
-  background:var(--panel2);color:white;
-  border:1px solid var(--border);
-  border-radius:10px;padding:12px;cursor:pointer;
-}
-button:active{transform:scale(.97)}
-.primary{
-  background:linear-gradient(120deg,#bd852d,#f5d27b);
-  color:#15100a;border:0;font-weight:bold;
-}
-input{
-  width:100%;padding:13px;margin:7px 0;
-  border-radius:9px;border:1px solid var(--border);
-  background:#080e19;color:white;
-}
-header{
-  position:sticky;top:0;z-index:10;
-  display:flex;justify-content:space-between;
-  align-items:center;padding:14px;
-  background:#0b111eef;border-bottom:1px solid var(--border);
-}
-.logo{font-weight:900;letter-spacing:1px}
-.logo span{color:var(--gold)}
-.coins{color:var(--gold);font-weight:bold}
-main{max-width:1100px;margin:auto;padding:15px}
-.page{display:none}
-.page.active{display:block}
-h1{font-size:25px;margin:10px 0 18px}
-h2{font-size:18px}
-.muted{color:var(--muted);font-size:13px}
-.card{
-  background:linear-gradient(145deg,#172337,#101725);
-  border:1px solid var(--border);
-  border-radius:14px;padding:15px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:12px;
-}
-.menu{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-.menu button{
-  min-height:100px;text-align:left;
-  font-weight:bold;background:#142138;
-}
-.menu button span{
-  display:block;font-size:27px;margin-bottom:10px;
-}
-.stat{font-size:25px;color:var(--gold);font-weight:bold}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tag{
-  display:inline-block;padding:5px 9px;
-  background:#263b55;border-radius:20px;
-  color:#b9dcff;font-size:11px;
-}
-#gameCanvas{
-  display:block;width:100%;aspect-ratio:16/10;
-  background:#111a27;border:2px solid #344c69;
-  border-radius:12px;image-rendering:pixelated;
-  touch-action:none;
-}
-.world-panel{margin-top:12px}
-.controls{
-  display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
-}
-.joystick{
-  width:115px;height:115px;border-radius:50%;
-  border:2px solid #637994;background:#1b2b42;
-  position:relative;touch-action:none;
-}
-.stick{
-  width:42px;height:42px;border-radius:50%;
-  position:absolute;left:34px;top:34px;
-  background:linear-gradient(145deg,#ffe08a,#b27c26);
-}
-.control-actions{display:flex;flex-direction:column;gap:9px}
-.room-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.room-buttons button{font-size:12px;padding:9px}
-.message{
-  padding:12px;margin-top:12px;
-  background:#102b31;border:1px solid #28605b;
-  border-radius:10px;color:#a5f2d3;
-}
-.nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:15;
-  display:flex;justify-content:space-around;
-  background:#0b111df5;border-top:1px solid var(--border);
-  padding:8px 3px calc(8px + env(safe-area-inset-bottom));
-}
-.nav button{
-  flex:1;border:0;background:transparent;
-  color:var(--muted);font-size:10px;padding:8px 2px;
-}
-.nav button.active{color:var(--gold);background:#1d293b}
-.modal{
-  display:none;position:fixed;inset:0;z-index:30;
-  background:#000c;align-items:center;justify-content:center;
-  padding:15px;
-}
-.modal.open{display:flex}
-.modal-box{
-  background:#111b2b;border:1px solid #435a77;
-  border-radius:16px;padding:20px;width:min(430px,100%);
-}
-.list-item{padding:12px 0;border-bottom:1px solid var(--border)}
-.danger{background:#51232d;border-color:#873e4d}
-@media(min-width:750px){
-  .nav{position:static;max-width:1100px;margin:auto;border:0}
-  .nav button{font-size:13px;border:1px solid var(--border);border-radius:9px}
-  body{padding-bottom:0}
-}
+button{background:#d5ad55;color:#15120a;border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+header{height:58px;background:#111827;border-bottom:1px solid #393044;display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;color:#e9c36d;letter-spacing:1px}
+main{max-width:850px;margin:auto;padding:14px}
+.card{background:#151c2b;border:1px solid #29364b;border-radius:15px;padding:15px;margin-bottom:13px}
+h2{font-size:20px;margin:0 0 12px;color:#e9c36d}
+h3{margin:8px 0}
+p{color:#bdc6d8;line-height:1.5}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+nav button{background:#202a3d;color:#eee;padding:11px 4px;font-size:12px}
+.page{display:none}.page.active{display:block}
+canvas{width:100%;display:block;background:#101a26;border-radius:12px;image-rendering:pixelated;touch-action:none}
+.controls{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.controls button{min-width:65px}
+input{width:100%;padding:12px;margin:5px 0 10px;background:#0b111c;color:white;border:1px solid #35445d;border-radius:9px}
+.small{font-size:12px;color:#8f9bb0}
+#message{color:#f2ce7c;min-height:22px}
+#tutorial{position:fixed;inset:0;background:#05070beF;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+#tutorial .card{max-width:420px;width:100%;border-color:#d5ad55}
+.stat{display:flex;justify-content:space-between;margin:8px 0}
+.promo{padding:10px;border-bottom:1px solid #344056}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">PROJECT <span>UNKNOWN</span></div>
-  <div class="coins">🪙 <span id="coins">0</span></div>
-  <button onclick="openAuth()">Аккаунт</button>
+ <div class="logo">PROJECT UNKNOWN 8.0</div>
+ <div>💎 <span id="coins">100</span></div>
 </header>
-
 <main>
+ <nav>
+  <button data-page="home">Главная</button>
+  <button data-page="world">Мир</button>
+  <button data-page="mini">Мини-игра</button>
+  <button data-page="missions">Задания</button>
+  <button data-page="profile">Аккаунт</button>
+  <button data-page="admin">Админ</button>
+ </nav>
 
-<!-- ГЛАВНОЕ МЕНЮ -->
-<section id="home" class="page active">
-  <h1>PROJECT UNKNOWN</h1>
-
+ <section id="home" class="page active">
   <div class="card">
-    <div class="row">
-      <div>
-        <div class="muted">УРОВЕНЬ</div>
-        <div class="stat" id="level">1</div>
-      </div>
-      <div>
-        <div class="muted">ОПЫТ</div>
-        <div class="stat" id="xp">0</div>
-      </div>
-      <div>
-        <div class="muted">СТАТУС</div>
-        <span class="tag">EXPLORER</span>
-      </div>
-    </div>
+   <h2>Добро пожаловать!</h2>
+   <p>Исследуй комнаты, выполняй задания, собирай кристаллы и открывай новые возможности.</p>
+   <button id="startTutorial">Начать обучение</button>
   </div>
-
-  <h2>Главное меню</h2>
-  <div class="menu">
-    <button onclick="showPage('world')"><span>🌍</span>ИГРОВОЙ МИР</button>
-    <button onclick="showPage('missions')"><span>🎯</span>МИССИИ</button>
-    <button onclick="showPage('shop')"><span>🛒</span>МАГАЗИН</button>
-    <button onclick="showPage('character')"><span>🧍</span>ПЕРСОНАЖ</button>
-    <button onclick="showPage('inventory')"><span>🎒</span>ИНВЕНТАРЬ</button>
-    <button onclick="showPage('promo')"><span>🎟️</span>ПРОМОКОДЫ</button>
-  </div>
-
-  <div class="card" style="margin-top:15px">
-    <h2>Добро пожаловать!</h2>
-    <p class="muted">Исследуй мир, открывай комнаты, выполняй миссии и собирай редкие предметы.</p>
-  </div>
-</section>
-
-<!-- ИГРОВОЙ МИР -->
-<section id="world" class="page">
-  <div class="row">
-    <h1>PIXEL WORLD</h1>
-    <span class="tag">8-BIT</span>
-  </div>
-
   <div class="card">
-    <div class="row">
-      <strong id="roomName">Главная база</strong>
-      <span class="muted" id="roomCount">1/5</span>
-    </div>
-
-    <canvas id="gameCanvas" width="320" height="200"></canvas>
-
-    <div class="world-panel controls">
-      <div class="joystick" id="joystick">
-        <div class="stick" id="stick"></div>
-      </div>
-      <div class="control-actions">
-        <button class="primary" onclick="interact()">ВЗАИМОДЕЙСТВИЕ</button>
-        <button onclick="showPage('missions')">МИССИИ</button>
-      </div>
-    </div>
-
-    <div class="room-buttons">
-      <button onclick="enterRoom('base')">База</button>
-      <button onclick="enterRoom('gaming')">Игровая</button>
-      <button onclick="enterRoom('lab')">Лаборатория</button>
-      <button onclick="enterRoom('warehouse')">Склад</button>
-      <button onclick="enterRoom('secret')">Секретная</button>
-    </div>
-
-    <div class="message" id="worldMessage">
-      Используй джойстик, чтобы исследовать комнату.
-    </div>
+   <h2>Твой прогресс</h2>
+   <div class="stat"><span>Уровень</span><b id="level">1</b></div>
+   <div class="stat"><span>Опыт</span><b id="xp">0</b></div>
+   <div class="stat"><span>Кристаллы</span><b id="coinText">100</b></div>
   </div>
-</section>
+ </section>
 
-<!-- МИССИИ -->
-<section id="missions" class="page">
-  <h1>Миссии</h1>
-  <div id="missionList" class="grid"></div>
-</section>
-
-<!-- МАГАЗИН -->
-<section id="shop" class="page">
-  <h1>Магазин</h1>
-  <div id="shopList" class="grid"></div>
-</section>
-
-<!-- ПЕРСОНАЖ -->
-<section id="character" class="page">
-  <h1>Персонаж</h1>
+ <section id="world" class="page">
   <div class="card">
-    <div id="preview" style="font-size:65px;text-align:center">🧍</div>
-    <h2 style="text-align:center">Мой персонаж</h2>
-    <div id="skinList" class="grid"></div>
+   <h2>Пиксельный мир</h2>
+   <canvas id="worldCanvas" width="480" height="300"></canvas>
+   <div class="controls">
+    <button data-move="left">←</button>
+    <button data-move="up">↑</button>
+    <button data-move="down">↓</button>
+    <button data-move="right">→</button>
+   </div>
+   <p class="small">Перемещай персонажа кнопками или стрелками клавиатуры. Подойди к светящемуся объекту и нажми «Действие».</p>
+   <button id="action">Действие</button>
   </div>
-</section>
-
-<!-- ИНВЕНТАРЬ -->
-<section id="inventory" class="page">
-  <h1>Инвентарь</h1>
-  <div id="inventoryList" class="grid"></div>
-</section>
-
-<!-- ПРОМОКОДЫ -->
-<section id="promo" class="page">
-  <h1>Промокоды</h1>
   <div class="card">
-    <input id="promoInput" placeholder="Введи промокод">
-    <button class="primary" onclick="redeemPromo()">АКТИВИРОВАТЬ</button>
-    <p id="promoMessage" class="muted"></p>
+   <h3>Комнаты</h3>
+   <button data-room="base">Главная база</button>
+   <button data-room="lab">Лаборатория</button>
+   <button data-room="store">Склад</button>
+   <p id="roomName">Главная база</p>
   </div>
-</section>
+ </section>
 
-<!-- ПРОФИЛЬ -->
-<section id="profile" class="page">
-  <h1>Профиль</h1>
+ <section id="mini" class="page">
   <div class="card">
-    <h2 id="profileEmail">Гость</h2>
-    <button onclick="openAuth()">Войти или зарегистрироваться</button>
-    <button class="danger" onclick="logout()">Выйти</button>
+   <h2>Кристальный забег</h2>
+   <p>Собирай кристаллы, избегай движущихся препятствий и набирай очки!</p>
+   <canvas id="miniCanvas" width="480" height="300"></canvas>
+   <div class="stat"><span>Очки</span><b id="score">0</b></div>
+   <div class="stat"><span>Рекорд</span><b id="record">0</b></div>
+   <button id="miniStart">Играть</button>
+   <div class="controls">
+    <button data-mini="left">←</button>
+    <button data-mini="up">↑</button>
+    <button data-mini="down">↓</button>
+    <button data-mini="right">→</button>
+   </div>
+   <p class="small">Управление также работает стрелками клавиатуры.</p>
   </div>
-</section>
+ </section>
 
-<!-- АДМИН -->
-<section id="admin" class="page">
-  <h1>ADMIN CONTROL CENTER</h1>
+ <section id="missions" class="page">
   <div class="card">
-    <span class="tag">SECURE ADMIN AREA</span>
-    <h2>Управление игрой</h2>
-    <p class="muted">Административные права будут проверяться сервером.</p>
+   <h2>Задания</h2>
+   <div id="missionList"></div>
   </div>
+ </section>
 
-  <div class="grid" style="margin-top:12px">
-    <div class="card"><div class="muted">ПРОМОКОДЫ</div><div class="stat" id="promoCount">—</div></div>
-    <div class="card"><div class="muted">АКТИВАЦИИ</div><div class="stat" id="promoUses">—</div></div>
-    <div class="card"><div class="muted">ИГРОКИ</div><div class="stat">—</div></div>
-    <div class="card"><div class="muted">СОБЫТИЯ</div><div class="stat">—</div></div>
+ <section id="profile" class="page">
+  <div class="card">
+   <h2>Аккаунт</h2>
+   <input id="email" type="email" placeholder="Электронная почта">
+   <input id="password" type="password" placeholder="Пароль">
+   <button id="login">Войти</button>
+   <button id="register">Регистрация</button>
+   <button id="logout">Выйти</button>
+   <p id="authMessage"></p>
+   <p class="small" id="userInfo">Вы не вошли в аккаунт</p>
   </div>
+  <div class="card">
+   <h2>Промокод</h2>
+   <input id="promoInput" placeholder="Введите промокод">
+   <button id="redeem">Активировать</button>
+   <p id="promoMessage"></p>
+  </div>
+ </section>
 
-  <div class="card" style="margin-top:12px">
-    <h2>Создать промокод</h2>
+ <section id="admin" class="page">
+  <div class="card">
+   <h2>Панель администратора</h2>
+   <p id="adminStatus">Проверка прав...</p>
+   <div id="adminTools" hidden>
+    <h3>Создать промокод</h3>
     <input id="newCode" placeholder="Название промокода">
-    <input id="newReward" type="number" placeholder="Награда монетами">
-    <input id="newLimit" type="number" placeholder="Максимум активаций">
-    <button class="primary" onclick="createPromo()">СОЗДАТЬ</button>
+    <input id="newReward" type="number" placeholder="Награда">
+    <input id="newLimit" type="number" placeholder="Лимит использований">
+    <button id="createPromo">Создать</button>
+    <h3>Список промокодов</h3>
+    <button id="refreshPromos">Обновить список</button>
+    <div id="promoList"></div>
+   </div>
   </div>
-
-  <div class="card" style="margin-top:12px">
-    <h2>Управление промокодами</h2>
-    <div id="adminPromoList"></div>
-  </div>
-
-  <div class="card" style="margin-top:12px">
-    <h2>Другие инструменты</h2>
-    <p class="muted">Управление игроками, балансами, предметами, миссиями и событиями подключим через защищённые серверные функции.</p>
-  </div>
-</section>
-
+ </section>
 </main>
 
-<nav class="nav">
-  <button class="active" data-page="home" onclick="showPage('home')">⌂<br>Главная</button>
-  <button data-page="world" onclick="showPage('world')">🌍<br>Мир</button>
-  <button data-page="missions" onclick="showPage('missions')">🎯<br>Миссии</button>
-  <button data-page="shop" onclick="showPage('shop')">🛒<br>Магазин</button>
-  <button data-page="profile" onclick="showPage('profile')">👤<br>Профиль</button>
-</nav>
-
-<div class="modal" id="authModal">
-  <div class="modal-box">
-    <div class="row">
-      <h2>Вход в аккаунт</h2>
-      <button onclick="closeAuth()">✕</button>
-    </div>
-    <input id="email" type="email" placeholder="Email">
-    <input id="password" type="password" placeholder="Пароль">
-    <button class="primary" style="width:100%" onclick="login()">ВОЙТИ</button>
-    <button style="width:100%;margin-top:8px" onclick="register()">РЕГИСТРАЦИЯ</button>
-    <p id="authMessage" class="muted"></p>
-  </div>
+<div id="tutorial">
+ <div class="card">
+  <h2 id="tutorialTitle">Обучение</h2>
+  <p id="tutorialText"></p>
+  <div class="stat"><span>Шаг</span><b id="tutorialStep">1/5</b></div>
+  <button id="tutorialNext">Далее</button>
+  <button id="tutorialClose">Закрыть</button>
+ </div>
 </div>
 
-<script>
-// ==========================================
-// PROJECT UNKNOWN 7.0 — PIXEL ENGINE
-// ==========================================
-
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
-ctx.imageSmoothingEnabled = false;
-
-const W = 320;
-const H = 200;
-
-const game = {
-  room: "base",
-  x: 160,
-  y: 145,
-  moving: false,
-  frame: 0,
-  coins: 100,
-  xp: 0,
-  level: 1,
-  completed: [],
-  inventory: [],
-  skins: ["default"],
-  skin: "default"
-};
-
-const rooms = {
-  base: {
-    name: "Главная база",
-    floor: "#25364a",
-    wall: "#52677c",
-    light: "#ffc66b",
-    objects: [
-      {x:65,y:65,w:45,h:25,color:"#53677d",type:"computer",name:"Компьютер"},
-      {x:220,y:65,w:45,h:25,color:"#705a42",type:"chest",name:"Ящик"},
-      {x:140,y:35,w:35,h:18,color:"#b18a42",type:"lamp",name:"Лампа"}
-    ]
-  },
-  gaming: {
-    name: "Игровая комната",
-    floor: "#252c48",
-    wall: "#62538a",
-    light: "#8c72ff",
-    objects: [
-      {x:55,y:65,w:55,h:30,color:"#6944a4",type:"computer",name:"Игровой компьютер"},
-      {x:205,y:65,w:55,h:30,color:"#6944a4",type:"computer",name:"Игровой компьютер"},
-      {x:130,y:130,w:55,h:18,color:"#5a456f",type:"desk",name:"Стол"}
-    ]
-  },
-  lab: {
-    name: "Лаборатория",
-    floor: "#203d42",
-    wall: "#477b78",
-    light: "#54f0d2",
-    objects: [
-      {x:55,y:60,w:45,h:35,color:"#428d8b",type:"lab",name:"Анализатор"},
-      {x:210,y:60,w:45,h:35,color:"#428d8b",type:"lab",name:"Сканер"},
-      {x:135,y:125,w:45,h:30,color:"#567b7b",type:"chest",name:"Контейнер"}
-    ]
-  },
-  warehouse: {
-    name: "Склад",
-    floor: "#493d2c",
-    wall: "#85704c",
-    light: "#e9ad59",
-    objects: [
-      {x:45,y:60,w:45,h:35,color:"#96713d",type:"chest",name:"Ящик с припасами"},
-      {x:130,y:60,w:45,h:35,color:"#96713d",type:"chest",name:"Складской ящик"},
-      {x:215,y:60,w:45,h:35,color:"#96713d",type:"chest",name:"Контейнер"}
-    ]
-  },
-  secret: {
-    name: "Секретная комната",
-    floor: "#20283b",
-    wall: "#53658e",
-    light: "#5a9dff",
-    objects: [
-      {x:130,y:55,w:55,h:35,color:"#4268a0",type:"computer",name:"Секретный терминал"},
-      {x:75,y:125,w:35,h:25,color:"#a18b50",type:"chest",name:"Редкий сундук"},
-      {x:210,y:125,w:35,h:25,color:"#a18b50",type:"chest",name:"Секретный контейнер"}
-    ]
-  }
-};
-
-let joystickX = 0;
-let joystickY = 0;
-let keys = {};
-let lastTime = 0;
-let lastInteract = 0;
-
-// ==========================================
-// UI
-// ==========================================
-
-function showPage(id) {
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.remove("active");
-  });
-
-  const page = document.getElementById(id);
-  if (page) page.classList.add("active");
-
-  document.querySelectorAll(".nav button").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === id);
-  });
-
-  if (id === "world") drawGame();
-  if (id === "missions") renderMissions();
-  if (id === "shop") renderShop();
-  if (id === "character") renderSkins();
-  if (id === "inventory") renderInventory();
-}
-
-function openAuth() {
-  document.getElementById("authModal").classList.add("open");
-}
-
-function closeAuth() {
-  document.getElementById("authModal").classList.remove("open");
-}
-
-function showMessage(text) {
-  document.getElementById("worldMessage").textContent = text;
-}
-
-function currentRoom() {
-  return rooms[game.room];
-}
-
-function updateStats() {
-  document.getElementById("coins").textContent = game.coins;
-  document.getElementById("level").textContent = game.level;
-  document.getElementById("xp").textContent = game.xp;
-}
-
-function addReward(coins, xp) {
-  game.coins += coins;
-  game.xp += xp;
-
-  while (game.xp >= game.level * 100) {
-    game.xp -= game.level * 100;
-    game.level++;
-    showMessage("Новый уровень! Уровень " + game.level);
-  }
-
-  updateStats();
-  saveLocal();
-}
-
-// ==========================================
-// ROOM SYSTEM
-// ==========================================
-
-function enterRoom(id) {
-  if (!rooms[id]) return;
-
-  if (id === "secret" && game.completed.length < 3) {
-    showMessage("Секретная комната закрыта. Выполни 3 миссии!");
-    return;
-  }
-
-  game.room = id;
-  game.x = 160;
-  game.y = 145;
-
-  document.getElementById("roomName").textContent = currentRoom().name;
-  document.getElementById("roomCount").textContent =
-    Object.keys(rooms).indexOf(id) + 1 + "/5";
-
-  checkRoomMission();
-  showMessage("Ты вошёл: " + currentRoom().name);
-
-  drawGame();
-  saveLocal();
-}
-
-// ==========================================
-// PIXEL DRAWING
-// ==========================================
-
-function rect(x, y, w, h, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(Math.round(x), Math.round(y), w, h);
-}
-
-function drawFloor(room) {
-  rect(0, 0, W, H, room.floor);
-
-  for (let y = 12; y < H; y += 16) {
-    for (let x = 8; x < W; x += 16) {
-      rect(x, y, 1, 1, "#ffffff18");
-      rect(x + 8, y + 8, 1, 1, "#ffffff12");
-    }
-  }
-
-  rect(0, 0, W, 9, room.wall);
-  rect(0, 0, 8, H, room.wall);
-  rect(W - 8, 0, 8, H, room.wall);
-  rect(0, H - 8, W, 8, room.wall);
-
-  rect(14, 13, 35, 3, "#ffffff22");
-  rect(270, 13, 35, 3, "#ffffff22");
-}
-
-function drawObject(obj) {
-  rect(obj.x + 2, obj.y + obj.h, obj.w, 3, "#00000066");
-  rect(obj.x, obj.y, obj.w, obj.h, obj.color);
-  rect(obj.x + 3, obj.y + 3, obj.w - 6, 3, "#ffffff44");
-
-  if (obj.type === "computer") {
-    rect(obj.x + 6, obj.y + 5, obj.w - 12, obj.h - 11, "#101b2d");
-    rect(obj.x + 9, obj.y + 8, obj.w - 18, 5, "#52d7ff");
-    rect(obj.x + obj.w / 2 - 2, obj.y + obj.h, 4, 5, "#b3c2d2");
-  }
-
-  if (obj.type === "chest") {
-    rect(obj.x + 4, obj.y + 8, obj.w - 8, 3, "#e4bd65");
-    rect(obj.x + obj.w / 2 - 2, obj.y + 8, 4, 6, "#f9df88");
-  }
-
-  if (obj.type === "lamp") {
-    rect(obj.x + obj.w / 2 - 2, obj.y + 4, 4, obj.h - 4, "#d4d8e0");
-    rect(obj.x + 5, obj.y, obj.w - 10, 5, "#ffe69a");
-  }
-
-  if (obj.type === "lab") {
-    rect(obj.x + 8, obj.y + 7, obj.w - 16, obj.h - 14, "#a5fff0");
-    rect(obj.x + 12, obj.y + 10, obj.w - 24, 4, "#3dd4cb");
-  }
-
-  if (obj.type === "desk") {
-    rect(obj.x + 4, obj.y + 5, obj.w - 8, obj.h - 7, "#b08a66");
-  }
-}
-
-function drawPlayer() {
-  const x = Math.round(game.x);
-  const y = Math.round(game.y);
-  const step = game.moving ? Math.floor(game.frame / 8) % 2 : 0;
-
-  rect(x - 6, y + 7, 12, 3, "#00000088");
-
-  rect(x - 5, y + 2, 4, 6, step ? "#273b60" : "#344e7c");
-  rect(x + 1, y + 2, 4, 6, step ? "#344e7c" : "#273b60");
-
-  const skinColors = {
-    default: "#55aaff",
-    gold: "#e8b84e",
-    neon: "#65edc5",
-    shadow: "#8d83bc"
-  };
-
-  const body = skinColors[game.skin] || skinColors.default;
-
-  rect(x - 6, y - 7, 12, 11, body);
-  rect(x - 5, y - 15, 10, 9, "#e9c4a0");
-  rect(x - 6, y - 16, 12, 4, "#273348");
-
-  rect(x - 3, y - 12, 2, 2, "#182438");
-  rect(x + 2, y - 12, 2, 2, "#182438");
-  rect(x - 2, y - 4, 4, 2, "#d8f5ff");
-}
-
-function drawLighting() {
-  const room = currentRoom();
-
-  ctx.fillStyle = "rgba(3,7,16,0.72)";
-  ctx.fillRect(0, 0, W, H);
-
-  const gradient = ctx.createRadialGradient(
-    game.x, game.y, 5,
-    game.x, game.y, 65
-  );
-
-  gradient.addColorStop(0, "rgba(255,235,170,0.95)");
-  gradient.addColorStop(0.35, "rgba(255,205,110,0.4)");
-  gradient.addColorStop(1, "rgba(255,180,80,0)");
-
-  ctx.globalCompositeOperation = "lighter";
-  ctx.fillStyle = gradient;
-  ctx.fillRect(game.x - 70, game.y - 70, 140, 140);
-
-  for (const obj of room.objects) {
-    const light = ctx.createRadialGradient(
-      obj.x + obj.w / 2,
-      obj.y + obj.h / 2,
-      2,
-      obj.x + obj.w / 2,
-      obj.y + obj.h / 2,
-      48
-    );
-
-    light.addColorStop(0, room.light + "88");
-    light.addColorStop(1, room.light + "00");
-
-    ctx.fillStyle = light;
-    ctx.fillRect(obj.x - 50, obj.y - 50, obj.w + 100, obj.h + 100);
-  }
-
-  ctx.globalCompositeOperation = "source-over";
-}
-
-function drawGame() {
-  const room = currentRoom();
-
-  ctx.clearRect(0, 0, W, H);
-  drawFloor(room);
-
-  room.objects.forEach(drawObject);
-  drawPlayer();
-  drawLighting();
-}
-
-// ==========================================
-// COLLISIONS AND MOVEMENT
-// ==========================================
-
-function collides(x, y) {
-  if (x < 18 || x > W - 18 || y < 24 || y > H - 18) {
-    return true;
-  }
-
-  for (const obj of currentRoom().objects) {
-    const px = obj.x + obj.w / 2;
-    const py = obj.y + obj.h / 2;
-
-    if (
-      Math.abs(x - px) < obj.w / 2 + 7 &&
-      Math.abs(y - py) < obj.h / 2 + 8
-    ) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-function updateGame(delta) {
-  let dx = joystickX;
-  let dy = joystickY;
-
-  if (keys["arrowleft"] || keys["a"]) dx -= 1;
-  if (keys["arrowright"] || keys["d"]) dx += 1;
-  if (keys["arrowup"] || keys["w"]) dy -= 1;
-  if (keys["arrowdown"] || keys["s"]) dy += 1;
-
-  const length = Math.hypot(dx, dy);
-
-  if (length > 1) {
-    dx /= length;
-    dy /= length;
-  }
-
-  const speed = 0.075 * delta;
-  const nx = game.x + dx * speed;
-  const ny = game.y + dy * speed;
-
-  if (!collides(nx, game.y)) game.x = nx;
-  if (!collides(game.x, ny)) game.y = ny;
-
-  game.moving = Math.abs(dx) + Math.abs(dy) > 0.05;
-
-  if (game.moving) {
-    game.frame += delta * 0.025;
-  }
-}
-
-function loop(time) {
-  const delta = Math.min(time - lastTime || 16, 40);
-  lastTime = time;
-
-  updateGame(delta);
-  drawGame();
-
-  requestAnimationFrame(loop);
-}
-
-// ==========================================
-// MOBILE JOYSTICK
-// ==========================================
-
-const joystick = document.getElementById("joystick");
-const stick = document.getElementById("stick");
-
-let joystickPointer = null;
-
-function moveJoystick(event) {
-  const bounds = joystick.getBoundingClientRect();
-
-  const cx = bounds.left + bounds.width / 2;
-  const cy = bounds.top + bounds.height / 2;
-
-  let dx = event.clientX - cx;
-  let dy = event.clientY - cy;
-
-  const max = 35;
-  const length = Math.hypot(dx, dy);
-
-  if (length > max) {
-    dx = dx / length * max;
-    dy = dy / length * max;
-  }
-
-  joystickX = dx / max;
-  joystickY = dy / max;
-
-  stick.style.left = (34 + dx) + "px";
-  stick.style.top = (34 + dy) + "px";
-}
-
-function resetJoystick() {
-  joystickPointer = null;
-  joystickX = 0;
-  joystickY = 0;
-
-  stick.style.left = "34px";
-  stick.style.top = "34px";
-}
-
-joystick.addEventListener("pointerdown", e => {
-  e.preventDefault();
-  joystickPointer = e.pointerId;
-  joystick.setPointerCapture(e.pointerId);
-  moveJoystick(e);
-});
-
-joystick.addEventListener("pointermove", e => {
-  if (e.pointerId === joystickPointer) moveJoystick(e);
-});
-
-joystick.addEventListener("pointerup", resetJoystick);
-joystick.addEventListener("pointercancel", resetJoystick);
-joystick.addEventListener("lostpointercapture", resetJoystick);
-
-window.addEventListener("keydown", e => {
-  keys[e.key.toLowerCase()] = true;
-});
-
-window.addEventListener("keyup", e => {
-  keys[e.key.toLowerCase()] = false;
-});
-
-// ==========================================
-// INTERACTION
-// ==========================================
-
-function interact() {
-  let nearest = null;
-  let nearestDistance = Infinity;
-
-  for (const obj of currentRoom().objects) {
-    const distance = Math.hypot(
-      game.x - (obj.x + obj.w / 2),
-      game.y - (obj.y + obj.h / 2)
-    );
-
-    if (distance < nearestDistance) {
-      nearestDistance = distance;
-      nearest = obj;
-    }
-  }
-
-  if (!nearest || nearestDistance > 38) {
-    showMessage("Подойди ближе к объекту.");
-    return;
-  }
-
-  if (nearest.type === "chest") {
-    const reward = 15 + Math.floor(Math.random() * 16);
-    addReward(reward, 10);
-    showMessage("Найдено " + reward + " монет и 10 опыта!");
-  } else if (nearest.type === "computer") {
-    showMessage("Терминал активен. Ты получил 5 монет.");
-    addReward(5, 5);
-  } else if (nearest.type === "lab") {
-    showMessage("Лабораторный анализ завершён.");
-    addReward(10, 10);
-  } else {
-    showMessage(nearest.name + ": объект исследован.");
-    addReward(3, 3);
-  }
-
-  if (game.room === "base") {
-    completeMission("objects");
-  }
-}
-
-// ==========================================
-// MISSIONS
-// ==========================================
-
-const missions = [
-  {
-    id: "first",
-    name: "Первое знакомство",
-    desc: "Посети игровую комнату",
-    reward: 40,
-    xp: 25
-  },
-  {
-    id: "explore",
-    name: "Исследователь",
-    desc: "Посети лабораторию",
-    reward: 50,
-    xp: 30
-  },
-  {
-    id: "warehouse",
-    name: "Складской поиск",
-    desc: "Посети склад",
-    reward: 60,
-    xp: 35
-  },
-  {
-    id: "objects",
-    name: "Взаимодействие",
-    desc: "Исследуй объект на базе",
-    reward: 35,
-    xp: 20
-  }
-];
-
-function completeMission(id) {
-  if (game.completed.includes(id)) return;
-
-  const mission = missions.find(m => m.id === id);
-  if (!mission) return;
-
-  game.completed.push(id);
-  addReward(mission.reward, mission.xp);
-  renderMissions();
-  saveLocal();
-}
-
-function checkRoomMission() {
-  if (game.room === "gaming") completeMission("first");
-  if (game.room === "lab") completeMission("explore");
-  if (game.room === "warehouse") completeMission("warehouse");
-}
-
-function renderMissions() {
-  const list = document.getElementById("missionList");
-  list.replaceChildren();
-
-  missions.forEach(m => {
-    const done = game.completed.includes(m.id);
-
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("h2");
-    title.textContent = m.name;
-
-    const desc = document.createElement("p");
-    desc.className = "muted";
-    desc.textContent = m.desc;
-
-    const reward = document.createElement("p");
-    reward.textContent = "🪙 " + m.reward + " | ⭐ " + m.xp;
-
-    const status = document.createElement("span");
-    status.className = "tag";
-    status.textContent = done ? "ВЫПОЛНЕНО" : "В ПРОЦЕССЕ";
-
-    card.append(title, desc, reward, status);
-    list.appendChild(card);
-  });
-}
-
-// ==========================================
-// SHOP
-// ==========================================
-
-const shopItems = [
-  {id:"gold",name:"Золотой костюм",price:100,emoji:"🟡"},
-  {id:"neon",name:"Неоновый костюм",price:150,emoji:"🟢"},
-  {id:"shadow",name:"Теневой костюм",price:200,emoji:"🟣"}
-];
-
-function renderShop() {
-  const list = document.getElementById("shopList");
-  list.replaceChildren();
-
-  shopItems.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("h2");
-    title.textContent = item.emoji + " " + item.name;
-
-    const price = document.createElement("p");
-    price.textContent = "🪙 " + item.price;
-
-    const button = document.createElement("button");
-    button.className = "primary";
-
-    button.textContent = game.inventory.includes(item.id)
-      ? "КУПЛЕНО"
-      : "КУПИТЬ";
-
-    button.disabled = game.inventory.includes(item.id);
-
-    button.onclick = () => {
-      if (game.coins < item.price) {
-        showMessage("Недостаточно монет.");
-        return;
-      }
-
-      if (game.inventory.includes(item.id)) return;
-
-      game.coins -= item.price;
-      game.inventory.push(item.id);
-      game.skins.push(item.id);
-
-      updateStats();
-      saveLocal();
-      renderShop();
-
-      showMessage("Покупка успешна!");
-    };
-
-    card.append(title, price, button);
-    list.appendChild(card);
-  });
-}
-
-// ==========================================
-// INVENTORY AND SKINS
-// ==========================================
-
-function renderInventory() {
-  const list = document.getElementById("inventoryList");
-  list.replaceChildren();
-
-  if (game.inventory.length === 0) {
-    list.textContent = "Инвентарь пока пуст.";
-    return;
-  }
-
-  game.inventory.forEach(id => {
-    const item = shopItems.find(i => i.id === id);
-    if (!item) return;
-
-    const card = document.createElement("div");
-    card.className = "card";
-    card.textContent = item.emoji + " " + item.name;
-
-    list.appendChild(card);
-  });
-}
-
-function renderSkins() {
-  const list = document.getElementById("skinList");
-  list.replaceChildren();
-
-  game.skins.forEach(skin => {
-    const button = document.createElement("button");
-
-    button.textContent = skin === "default"
-      ? "Обычный костюм"
-      : skin;
-
-    button.onclick = () => {
-      game.skin = skin;
-      saveLocal();
-      drawGame();
-      showMessage("Костюм выбран: " + skin);
-    };
-
-    list.appendChild(button);
-  });
-}
-
-// ==========================================
-// LOCAL SAVE
-// ==========================================
-
-function saveLocal() {
-  try {
-    localStorage.setItem("project_unknown_70", JSON.stringify({
-      coins: game.coins,
-      xp: game.xp,
-      level: game.level,
-      completed: game.completed,
-      inventory: game.inventory,
-      skins: game.skins,
-      skin: game.skin,
-      room: game.room
-    }));
-  } catch (error) {
-    console.warn("Local save unavailable", error);
-  }
-}
-
-function loadLocal() {
-  try {
-    const raw = localStorage.getItem("project_unknown_70");
-    if (!raw) return;
-
-    const saved = JSON.parse(raw);
-
-    game.coins = Number(saved.coins) || 100;
-    game.xp = Number(saved.xp) || 0;
-    game.level = Number(saved.level) || 1;
-
-    game.completed = Array.isArray(saved.completed)
-      ? saved.completed : [];
-
-    game.inventory = Array.isArray(saved.inventory)
-      ? saved.inventory : [];
-
-    game.skins = Array.isArray(saved.skins)
-      ? saved.skins : ["default"];
-
-    game.skin = saved.skin || "default";
-
-    if (rooms[saved.room]) game.room = saved.room;
-
-  } catch (error) {
-    console.warn("Save load error", error);
-  }
-}
-
-// ==========================================
-// GLOBAL FUNCTIONS FOR HTML AND PART 3
-// ==========================================
-
-Object.assign(window, {
-  showPage,
-  openAuth,
-  closeAuth,
-  enterRoom,
-  interact,
-  completeMission,
-  renderMissions,
-  renderShop,
-  renderInventory,
-  renderSkins,
-
-  PU70: {
-    game,
-    saveLocal,
-    updateStats,
-    showMessage
-  }
-});
-
-// ==========================================
-// START
-// ==========================================
-
-loadLocal();
-updateStats();
-
-document.getElementById("roomName").textContent =
-  currentRoom().name;
-
-document.getElementById("roomCount").textContent =
-  Object.keys(rooms).indexOf(game.room) + 1 + "/5";
-
-renderMissions();
-renderShop();
-renderSkins();
-renderInventory();
-
-requestAnimationFrame(loop);
-
-</script>
-
 <script type="module">
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// ================================================
-// PROJECT UNKNOWN 7.0 ULTIMATE
-// SUPABASE + AUTH + CLOUD SAVE + ADMIN
-// ================================================
+const SUPABASE_URL="https://fasllmhxvdnchhkmopzp.supabase.co";
+const SUPABASE_KEY="sb_publishable_Js8a1-twRVgSYTOT4R3pqQ_ErhCTdvl";
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
-import { createClient } from
-"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const $=id=>document.getElementById(id);
+let user=null,isAdmin=false,cloudReady=false;
+let data={coins:100,xp:0,level:1,room:"base",missions:[],record:0};
+const localKey="project_unknown_80";
 
-// ================================================
-// CONFIGURATION
-// ================================================
-
-const SUPABASE_URL =
-"https://fasllmhxvdnchhkmopzp.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_Js8a1-twRVgSYTOT4R3pqQ_ErhCTdvl";
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const app = window.PU70;
-
-if (!app) {
-  throw new Error("PROJECT UNKNOWN 7.0 engine not found.");
+function message(id,text){$(id).textContent=text}
+function update(){
+ $("coins").textContent=data.coins;
+ $("coinText").textContent=data.coins;
+ $("xp").textContent=data.xp;
+ $("level").textContent=data.level;
+ $("record").textContent=data.record;
 }
-
-let currentUser = null;
-let isAdmin = false;
-let cloudReady = false;
-let saveTimer = null;
-
-// ================================================
-// HELPERS
-// ================================================
-
-const $ = id => document.getElementById(id);
-
-function authText(text) {
-  $("authMessage").textContent = text;
+function saveLocal(){localStorage.setItem(localKey,JSON.stringify(data))}
+function loadLocal(){
+ try{data={...data,...JSON.parse(localStorage.getItem(localKey)||"{}")}}catch{}
+ update();
 }
-
-function promoText(text) {
-  $("promoMessage").textContent = text;
+async function saveCloud(){
+ if(!user||!cloudReady)return;
+ const {error}=await supabase.from("player_saves").upsert({
+  user_id:user.id,save_data:data,updated_at:new Date().toISOString()
+ },{onConflict:"user_id"});
+ if(error)console.warn("Cloud save:",error.message);
 }
-
-function setProfile() {
-  $("profileEmail").textContent =
-    currentUser ? currentUser.email : "Гость";
-
-  refreshAdminButton();
+async function loadCloud(){
+ if(!user)return;
+ const {data:row,error}=await supabase.from("player_saves")
+  .select("save_data").eq("user_id",user.id).maybeSingle();
+ if(error){message("authMessage","Облачное сохранение пока недоступно: "+error.message);return}
+ if(row?.save_data)data={...data,...row.save_data};
+ cloudReady=true;update();saveLocal();
+ if(!row)await saveCloud();
 }
-
-function showAdminError(error) {
-  console.error("Admin error:", error);
-  alert("Ошибка администратора: " + error.message);
+function reward(amount,xp){
+ data.coins+=amount;data.xp+=xp;
+ data.level=Math.floor(data.xp/100)+1;
+ update();saveLocal();saveCloud();
 }
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(b.dataset.page).classList.add("active");
+});
+loadLocal();
 
-// ================================================
-// ADMIN BUTTON
-// ================================================
+/* ОБУЧЕНИЕ */
+const lessons=[
+ ["Добро пожаловать","Это твоя база. Здесь начинается приключение."],
+ ["Управление","В разделе «Мир» двигайся стрелками или кнопками на экране."],
+ ["Исследование","Посещай лабораторию и склад. Нажимай «Действие» рядом с объектами."],
+ ["Мини-игра","В кристальном забеге собирай кристаллы и устанавливай рекорды."],
+ ["Награды","За задания получай опыт и кристаллы. Приятной игры!"]
+];
+let lesson=0;
+function showLesson(){
+ $("tutorialTitle").textContent=lessons[lesson][0];
+ $("tutorialText").textContent=lessons[lesson][1];
+ $("tutorialStep").textContent=(lesson+1)+"/"+lessons.length;
+ $("tutorialNext").textContent=lesson===lessons.length-1?"Завершить":"Далее";
+ $("tutorial").style.display="flex";
+}
+$("startTutorial").onclick=()=>{lesson=0;showLesson()};
+$("tutorialNext").onclick=()=>{
+ if(lesson<lessons.length-1){lesson++;showLesson()}
+ else $("tutorial").style.display="none";
+};
+$("tutorialClose").onclick=()=>$("tutorial").style.display="none";
 
-const adminButton = document.createElement("button");
+/* МИР */
+const wc=$("worldCanvas"),wctx=wc.getContext("2d");
+let player={x:240,y:150},room="base";
+const roomNames={base:"Главная база",lab:"Лаборатория",store:"Склад"};
+function drawWorld(){
+ wctx.fillStyle="#172537";wctx.fillRect(0,0,480,300);
+ wctx.fillStyle=room==="lab"?"#183044":room==="store"?"#333044":"#1d3540";
+ wctx.fillRect(18,18,444,264);
+ wctx.strokeStyle="#6a8495";wctx.strokeRect(18,18,444,264);
+ for(let x=30;x<460;x+=32)for(let y=30;y<280;y+=32){
+  wctx.fillStyle="#ffffff08";wctx.fillRect(x,y,2,2);
+ }
+ wctx.fillStyle="#e9c36d";wctx.fillRect(210,80,55,35);
+ wctx.fillStyle="#5ee7ff";wctx.fillRect(75,210,30,30);
+ wctx.fillStyle="#9b77ff";wctx.fillRect(365,210,35,35);
+ wctx.fillStyle="#ffdf75";wctx.fillRect(player.x-8,player.y-8,16,16);
+ wctx.fillStyle="#ffffff";wctx.fillRect(player.x-4,player.y-3,3,3);
+ wctx.fillRect(player.x+2,player.y-3,3,3);
+}
+function move(dx,dy){
+ player.x=Math.max(30,Math.min(450,player.x+dx));
+ player.y=Math.max(30,Math.min(270,player.y+dy));drawWorld();
+}
+document.querySelectorAll("[data-move]").forEach(b=>b.onclick=()=>{
+ const m=b.dataset.move;move(m==="left"?-12:m==="right"?12:0,m==="up"?-12:m==="down"?12:0);
+});
+document.querySelectorAll("[data-room]").forEach(b=>b.onclick=()=>{
+ room=b.dataset.room;data.room=room;$("roomName").textContent=roomNames[room];drawWorld();saveLocal();
+});
+$("action").onclick=()=>{
+ reward(5,10);message("roomName","Ты нашёл небольшой бонус: +5 кристаллов и +10 опыта!");
+};
+drawWorld();
 
-adminButton.textContent = "⚙ ADMIN";
-adminButton.style.display = "none";
-
-adminButton.addEventListener("click", () => {
-  if (isAdmin) {
-    window.showPage("admin");
-    loadAdminData();
-  }
+/* МИНИ-ИГРА */
+const mc=$("miniCanvas"),mctx=mc.getContext("2d");
+let running=false,score=0,hero={x:240,y:250},crystal={x:100,y:80},hazard={x:300,y:80},tick=0;
+function randomPos(){return {x:25+Math.random()*430,y:25+Math.random()*250}}
+function drawMini(){
+ mctx.fillStyle="#101b2a";mctx.fillRect(0,0,480,300);
+ for(let x=0;x<480;x+=24)for(let y=0;y<300;y+=24){
+  mctx.fillStyle="#ffffff0b";mctx.fillRect(x,y,1,1);
+ }
+ mctx.fillStyle="#65f4e3";mctx.fillRect(crystal.x-7,crystal.y-7,14,14);
+ mctx.fillStyle="#ffb65c";mctx.fillRect(hazard.x-10,hazard.y-10,20,20);
+ mctx.fillStyle="#e9c36d";mctx.fillRect(hero.x-9,hero.y-9,18,18);
+ mctx.fillStyle="#fff";mctx.font="14px Arial";mctx.fillText("Собирай голубые кристаллы!",12,20);
+}
+function endMini(){
+ running=false;
+ if(score>data.record)data.record=score;
+ reward(score,score*2);update();saveLocal();
+ message("score","Игра окончена! Очки: "+score);
+ $("miniStart").textContent="Играть ещё";
+}
+function miniLoop(){
+ if(!running)return;
+ tick++;
+ hazard.x+=Math.sin(tick/18)*2;
+ hazard.y+=Math.cos(tick/22)*1.5;
+ if(Math.hypot(hero.x-crystal.x,hero.y-crystal.y)<19){
+  score+=10;$("score").textContent=score;crystal=randomPos();
+ }
+ if(Math.hypot(hero.x-hazard.x,hero.y-hazard.y)<19){endMini();drawMini();return}
+ drawMini();requestAnimationFrame(miniLoop);
+}
+$("miniStart").onclick=()=>{
+ if(running)return;
+ score=0;hero={x:240,y:250};crystal=randomPos();hazard=randomPos();
+ $("score").textContent=0;$("miniStart").textContent="Игра идёт…";
+ running=true;miniLoop();
+};
+function miniMove(dx,dy){
+ if(!running)return;
+ hero.x=Math.max(10,Math.min(470,hero.x+dx));
+ hero.y=Math.max(10,Math.min(290,hero.y+dy));
+}
+document.querySelectorAll("[data-mini]").forEach(b=>b.onclick=()=>{
+ const m=b.dataset.mini;miniMove(m==="left"?-12:m==="right"?12:0,m==="up"?-12:m==="down"?12:0);
+});
+drawMini();
+window.addEventListener("keydown",e=>{
+ const k=e.key;
+ if(k==="ArrowLeft")move(-8,0);
+ if(k==="ArrowRight")move(8,0);
+ if(k==="ArrowUp")move(0,-8);
+ if(k==="ArrowDown")move(0,8);
+ if(k==="a"||k==="A")miniMove(-10,0);
+ if(k==="d"||k==="D")miniMove(10,0);
+ if(k==="w"||k==="W")miniMove(0,-10);
+ if(k==="s"||k==="S")miniMove(0,10);
 });
 
-$("profile").querySelector(".card").appendChild(adminButton);
-
-function refreshAdminButton() {
-  adminButton.style.display =
-    currentUser && isAdmin ? "block" : "none";
-}
-
-// ================================================
-// REGISTRATION
-// ================================================
-
-window.register = async function () {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || !password) {
-    authText("Введи email и пароль.");
-    return;
-  }
-
-  if (password.length < 8) {
-    authText("Пароль должен содержать минимум 8 символов.");
-    return;
-  }
-
-  authText("Создаём аккаунт...");
-
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password
-  });
-
-  if (error) {
-    authText("Ошибка: " + error.message);
-    return;
-  }
-
-  if (data.session) {
-    authText("Регистрация успешна!");
-  } else {
-    authText(
-      "Аккаунт создан. Для немедленного входа отключи Confirm email в Supabase."
-    );
-  }
-};
-
-// ================================================
-// LOGIN
-// ================================================
-
-window.login = async function () {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || !password) {
-    authText("Заполни email и пароль.");
-    return;
-  }
-
-  authText("Выполняется вход...");
-
-  const { error } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    authText("Ошибка входа: " + error.message);
-    return;
-  }
-
-  authText("Вход выполнен!");
-};
-
-// ================================================
-// LOGOUT
-// ================================================
-
-window.logout = async function () {
-  const { error } = await supabase.auth.signOut();
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  currentUser = null;
-  isAdmin = false;
-  cloudReady = false;
-
-  setProfile();
-
-  window.showPage("home");
-};
-
-// ================================================
-// ADMIN AUTHORIZATION
-// ================================================
-
-async function checkAdmin() {
-  isAdmin = false;
-  refreshAdminButton();
-
-  if (!currentUser) return;
-
-  const { data, error } = await supabase.rpc("is_admin");
-
-  if (error) {
-    console.error("Admin verification failed:", error.message);
-    return;
-  }
-
-  isAdmin = data === true;
-  refreshAdminButton();
-
-  if (isAdmin) {
-    await loadAdminData();
-  }
-}
-
-// ================================================
-// CLOUD SAVE
-// ================================================
-
-async function saveCloud() {
-  if (!currentUser || !cloudReady) return;
-
-  const g = app.game;
-
-  const saveData = {
-    coins: g.coins,
-    xp: g.xp,
-    level: g.level,
-    completed: g.completed,
-    inventory: g.inventory,
-    skins: g.skins,
-    skin: g.skin,
-    room: g.room
+/* ЗАДАНИЯ */
+const missions=[
+ {id:"tutorial",name:"Пройди обучение",coins:20,xp:20},
+ {id:"world",name:"Посети мир",coins:15,xp:15},
+ {id:"mini",name:"Запусти мини-игру",coins:25,xp:25}
+];
+function renderMissions(){
+ $("missionList").innerHTML="";
+ missions.forEach(m=>{
+  const done=data.missions.includes(m.id);
+  const div=document.createElement("div");div.className="promo";
+  const title=document.createElement("b");title.textContent=m.name;
+  const btn=document.createElement("button");btn.textContent=done?"Выполнено":"Забрать";
+  btn.disabled=done;
+  btn.onclick=()=>{
+   if(data.missions.includes(m.id))return;
+   data.missions.push(m.id);reward(m.coins,m.xp);renderMissions();
   };
-
-  const { error } = await supabase
-    .from("player_saves")
-    .upsert({
-      user_id: currentUser.id,
-      save_data: saveData,
-      updated_at: new Date().toISOString()
-    }, {
-      onConflict: "user_id"
-    });
-
-  if (error) {
-    console.error("Cloud save error:", error.message);
-    return;
-  }
+  div.append(title,document.createElement("br"),btn);
+  $("missionList").append(div);
+ });
 }
+renderMissions();
 
-async function loadCloud() {
-  if (!currentUser) return;
-
-  cloudReady = false;
-
-  const { data, error } = await supabase
-    .from("player_saves")
-    .select("save_data")
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Cloud load error:", error.message);
-    app.showMessage("Ошибка загрузки облачного сохранения.");
-    return;
-  }
-
-  if (data && data.save_data) {
-    const s = data.save_data;
-    const g = app.game;
-
-    g.coins = Number(s.coins) || 0;
-    g.xp = Number(s.xp) || 0;
-    g.level = Number(s.level) || 1;
-
-    g.completed = Array.isArray(s.completed)
-      ? s.completed : [];
-
-    g.inventory = Array.isArray(s.inventory)
-      ? s.inventory : [];
-
-    g.skins = Array.isArray(s.skins)
-      ? s.skins : ["default"];
-
-    g.skin = s.skin || "default";
-
-    if ([
-      "base",
-      "gaming",
-      "lab",
-      "warehouse",
-      "secret"
-    ].includes(s.room)) {
-      g.room = s.room;
-    }
-
-    app.updateStats();
-    app.saveLocal();
-
-    $("roomName").textContent = ({
-      base: "Главная база",
-      gaming: "Игровая комната",
-      lab: "Лаборатория",
-      warehouse: "Склад",
-      secret: "Секретная комната"
-    })[g.room];
-
-    $("roomCount").textContent =
-      ["base", "gaming", "lab", "warehouse", "secret"]
-        .indexOf(g.room) + 1 + "/5";
-
-    window.renderMissions();
-    window.renderShop();
-    window.renderInventory();
-    window.renderSkins();
-
-    app.showMessage("Облачный прогресс загружен.");
-  } else {
-    await saveCloud();
-  }
-
-  cloudReady = true;
+/* АВТОРИЗАЦИЯ */
+async function handleAuth(mode){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){message("authMessage","Введи почту и пароль.");return}
+ const result=mode==="login"
+  ?await supabase.auth.signInWithPassword({email,password})
+  :await supabase.auth.signUp({email,password});
+ if(result.error){message("authMessage",result.error.message);return}
+ message("authMessage",mode==="login"?"Вход выполнен":"Регистрация отправлена");
+ if(result.data.user){user=result.data.user;await afterLogin()}
 }
-
-// ================================================
-// AUTH STATE
-// ================================================
-
-async function handleUser(user) {
-  currentUser = user || null;
-  isAdmin = false;
-  cloudReady = false;
-
-  setProfile();
-
-  if (!currentUser) {
-    refreshAdminButton();
-    return;
-  }
-
-  await loadCloud();
-  await checkAdmin();
-  setProfile();
-}
-
-const {
-  data: { session }
-} = await supabase.auth.getSession();
-
-await handleUser(session?.user || null);
-
-supabase.auth.onAuthStateChange((event, session) => {
-  setTimeout(() => {
-    handleUser(session?.user || null);
-  }, 0);
-});
-
-// ================================================
-// AUTO CLOUD SAVE
-// ================================================
-
-if (saveTimer) clearInterval(saveTimer);
-
-saveTimer = setInterval(() => {
-  if (currentUser && cloudReady) {
-    saveCloud();
-  }
-}, 15000);
-
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") {
-    saveCloud();
-  }
-});
-
-window.addEventListener("beforeunload", () => {
-  saveCloud();
-});
-
-// ================================================
-// ADMIN DATA
-// ================================================
-
-async function loadAdminData() {
-  if (!isAdmin) return;
-
-  await loadAdminPromos();
-}
-
-async function loadAdminPromos() {
-  if (!isAdmin) return;
-
-  const list = $("adminPromoList");
-  list.textContent = "Загрузка...";
-
-  const { data, error } = await supabase
-    .from("promo_codes")
-    .select(
-      "id,code,reward,max_uses,used_count,active,created_at"
-    )
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    list.textContent = "Ошибка: " + error.message;
-    return;
-  }
-
-  $("promoCount").textContent = data.length;
-
-  $("promoUses").textContent = data.reduce(
-    (sum, p) => sum + (Number(p.used_count) || 0),
-    0
-  );
-
-  list.replaceChildren();
-
-  data.forEach(p => {
-    const row = document.createElement("div");
-    row.className = "list-item";
-
-    const title = document.createElement("strong");
-    title.textContent = p.code;
-
-    const info = document.createElement("p");
-    info.className = "muted";
-    info.textContent =
-      "Награда: " + p.reward +
-      " | Использовано: " + p.used_count + "/" + p.max_uses +
-      " | " + (p.active ? "Активен" : "Отключён");
-
-    const toggle = document.createElement("button");
-    toggle.textContent = p.active ? "Отключить" : "Включить";
-
-    toggle.onclick = () => togglePromo(p.id, !p.active);
-
-    row.append(title, info, toggle);
-    list.appendChild(row);
-  });
-}
-
-// ================================================
-// CREATE PROMO
-// ================================================
-
-window.createPromo = async function () {
-  if (!isAdmin) {
-    alert("Нет прав администратора.");
-    return;
-  }
-
-  const code = $("newCode").value.trim().toUpperCase();
-  const reward = Number($("newReward").value);
-  const maxUses = Number($("newLimit").value);
-
-  if (!/^[A-Z0-9_-]{3,24}$/.test(code)) {
-    alert("Код должен содержать 3–24 символа: латиницу, цифры, _ или -.");
-    return;
-  }
-
-  if (!Number.isInteger(reward) || reward < 1 || reward > 1000000) {
-    alert("Неверная награда.");
-    return;
-  }
-
-  if (!Number.isInteger(maxUses) || maxUses < 1 || maxUses > 100000) {
-    alert("Неверный лимит активаций.");
-    return;
-  }
-
-  const { error } = await supabase
-    .from("promo_codes")
-    .insert({
-      code,
-      reward,
-      max_uses: maxUses,
-      used_count: 0,
-      active: true
-    });
-
-  if (error) {
-    alert("Ошибка создания: " + error.message);
-    return;
-  }
-
-  $("newCode").value = "";
-  $("newReward").value = "";
-  $("newLimit").value = "";
-
-  alert("Промокод создан!");
-  await loadAdminPromos();
+$("login").onclick=()=>handleAuth("login");
+$("register").onclick=()=>handleAuth("register");
+$("logout").onclick=async()=>{
+ await supabase.auth.signOut();user=null;isAdmin=false;cloudReady=false;
+ $("userInfo").textContent="Вы не вошли в аккаунт";
+ $("adminTools").hidden=true;message("adminStatus","Нет активной сессии");
 };
-
-// ================================================
-// ENABLE / DISABLE PROMO
-// ================================================
-
-async function togglePromo(id, active) {
-  if (!isAdmin) return;
-
-  const { error } = await supabase
-    .from("promo_codes")
-    .update({ active })
-    .eq("id", id);
-
-  if (error) {
-    showAdminError(error);
-    return;
-  }
-
-  await loadAdminPromos();
+async function afterLogin(){
+ if(!user)return;
+ $("userInfo").textContent="Вошли: "+user.email;
+ await loadCloud();
+ const {data:adminResult,error}=await supabase.rpc("is_admin");
+ isAdmin=!error&&adminResult===true;
+ message("adminStatus",isAdmin?"Права администратора подтверждены":"Администратор не подтверждён");
+ $("adminTools").hidden=!isAdmin;
+ if(isAdmin)await refreshPromos();
 }
+supabase.auth.onAuthStateChange((_event,session)=>{
+ user=session?.user||null;
+ if(user)setTimeout(afterLogin,0);
+});
+const {data:sessionData}=await supabase.auth.getSession();
+user=sessionData.session?.user||null;
+if(user)await afterLogin();
 
-// ================================================
-// REDEEM PROMO
-// ================================================
-
-window.redeemPromo = async function () {
-  if (!currentUser) {
-    promoText("Сначала войди в аккаунт.");
-    return;
-  }
-
-  const code = $("promoInput").value.trim().toUpperCase();
-
-  if (!code) {
-    promoText("Введи промокод.");
-    return;
-  }
-
-  promoText("Проверяем промокод...");
-
-  const { data, error } = await supabase.rpc(
-    "redeem_promo_code",
-    { p_code: code }
-  );
-
-  if (error) {
-    console.error("Promo RPC error:", error);
-    promoText(
-      "Серверная функция активации ещё не настроена. Код ошибки: " +
-      error.message
-    );
-    return;
-  }
-
-  if (data && data.success) {
-    promoText(data.message || "Промокод активирован!");
-    await loadCloud();
-  } else {
-    promoText(data?.message || "Промокод не принят.");
-  }
+/* ПРОМОКОДЫ */
+$("redeem").onclick=async()=>{
+ if(!user){message("promoMessage","Сначала войди в аккаунт");return}
+ const code=$("promoInput").value.trim();
+ if(!code){message("promoMessage","Введи промокод");return}
+ const {data:result,error}=await supabase.rpc("redeem_promo_code",{p_code:code});
+ if(error){message("promoMessage","Ошибка: "+error.message);return}
+ if(result?.success){
+  const amount=Number(result.reward)||0;
+  reward(amount,0);message("promoMessage",result.message||"Промокод активирован");
+ }else message("promoMessage",result?.message||"Промокод не активирован");
 };
-
-// ================================================
-// FINAL INITIALIZATION
-// ================================================
-
-setProfile();
-refreshAdminButton();
-
-console.log("PROJECT UNKNOWN 7.0: Supabase initialized.");
-
+async function refreshPromos(){
+ if(!isAdmin)return;
+ const {data:rows,error}=await supabase.from("promo_codes")
+  .select("*").order("id",{ascending:false});
+ if(error){$("promoList").textContent="Ошибка: "+error.message;return}
+ $("promoList").innerHTML="";
+ (rows||[]).forEach(row=>{
+  const div=document.createElement("div");div.className="promo";
+  const info=document.createElement("span");
+  info.textContent=row.code+" | награда: "+row.reward+" | использовано: "+row.used_count+" | "+(row.active?"активен":"отключён");
+  const btn=document.createElement("button");btn.textContent=row.active?"Отключить":"Включить";
+  btn.onclick=async()=>{
+   const {error}=await supabase.from("promo_codes").update({active:!row.active}).eq("id",row.id);
+   if(error)alert(error.message);else refreshPromos();
+  };
+  div.append(info,document.createElement("br"),btn);
+  $("promoList").append(div);
+ });
+}
+$("refreshPromos").onclick=refreshPromos;
+$("createPromo").onclick=async()=>{
+ if(!isAdmin)return;
+ const code=$("newCode").value.trim().toUpperCase();
+ const rewardValue=Number($("newReward").value);
+ const limit=Number($("newLimit").value);
+ if(!code||!Number.isFinite(rewardValue)||rewardValue<0||!Number.isFinite(limit)||limit<1){
+  alert("Проверь название, награду и лимит");return;
+ }
+ const {error}=await supabase.from("promo_codes").insert({
+  code,reward:rewardValue,max_uses:limit,used_count:0,active:true
+ });
+ if(error){alert(error.message);return}
+ $("newCode").value="";$("newReward").value="";$("newLimit").value="";
+ await refreshPromos();
+};
+setInterval(()=>{saveLocal();saveCloud()},20000);
+window.addEventListener("beforeunload",saveLocal);
 </script>
-
 </body>
 </html>
