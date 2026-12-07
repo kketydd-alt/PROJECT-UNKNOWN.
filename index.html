@@ -4,128 +4,164 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090a0f">
-<title>PROJECT UNKNOWN 6.2 ULTIMATE</title>
+<title>PROJECT UNKNOWN 6.3 ULTIMATE</title>
 <style>
+:root{--bg:#090a0f;--panel:#151a27;--panel2:#20283a;--red:#ff3154;--gold:#d9b56b;--text:#f4f5fa;--muted:#9ba8bd}
 *{box-sizing:border-box}
-body{margin:0;background:#090a0f;color:#fff;font-family:Arial,sans-serif}
-button,input{font:inherit}
-button{background:#20283a;color:white;border:1px solid #46516a;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer}
-button:active{background:#b92343}
-button:disabled{opacity:.4}
-.page{display:none;min-height:100vh;padding:18px 14px 35px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{background:linear-gradient(135deg,#26354c,#151c29);border:1px solid #45546d;color:white;border-radius:12px;padding:13px;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}
+.page{display:none;min-height:100vh;padding:18px}
 .page.active{display:block}
-h1,h2{color:#ff4965}
-.logo{text-align:center;padding:40px 10px 25px}
-.logo h1{font-size:32px;letter-spacing:3px;margin:0}
-.logo p{color:#9ca9bd;letter-spacing:3px}
-.menu{max-width:460px;margin:25px auto;display:grid;gap:12px}
-.menu button{min-height:57px;font-size:15px}
-.hero{max-width:500px;margin:0 auto;background:linear-gradient(140deg,#202a3d,#10131c);border:1px solid #46516a;border-radius:20px;padding:20px;text-align:center}
-.sub{color:#aab5c9;font-size:13px;line-height:1.6}
-.card{background:#151c2a;border:1px solid #303b50;border-radius:15px;padding:14px;margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.back{margin-bottom:15px}
-input{width:100%;background:#090e18;border:1px solid #39465b;border-radius:10px;color:white;padding:13px;margin:6px 0}
-#gamePage{padding:0;overflow:hidden;height:100vh;min-height:0}
-#game{position:absolute;inset:0}
+.wrap{max-width:900px;margin:auto}
+h1{text-align:center;font-size:36px;letter-spacing:4px}
+h2{color:var(--red)}
+.logo{text-align:center;padding:35px 0}
+.logo p{color:var(--gold);letter-spacing:4px;font-size:11px}
+.hero,.card{background:linear-gradient(145deg,#1c293d,#111722);border:1px solid #34445d;border-radius:17px;padding:17px;margin:12px 0}
+.hero{text-align:center;padding:25px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:650px;margin:20px auto}
+.menu button{min-height:60px;text-align:left}
+.menu button:first-child{grid-column:1/-1;background:linear-gradient(120deg,#92283f,#3a1b2a)}
+.back{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+input,select{width:100%;padding:13px;margin:7px 0;background:#090e17;color:white;border:1px solid #46546b;border-radius:10px}
+.sub{font-size:13px;color:var(--muted);line-height:1.5}
+.preview{height:85px;background:linear-gradient(135deg,#35485f,#111a28);display:grid;place-items:center;border-radius:12px;font-size:30px;margin-bottom:10px}
+.pill{color:var(--gold);font-size:12px}
+#gamePage{padding:0;height:100dvh;min-height:0;overflow:hidden;position:relative}
+#game{position:absolute;inset:0;touch-action:none}
+#game canvas{display:block}
 #hud{position:absolute;inset:0;pointer-events:none}
-#stats{position:absolute;top:10px;left:10px;background:#101521e8;border:1px solid #39465b;border-radius:12px;padding:10px;font-size:12px;line-height:1.7}
-#gameMenu{position:absolute;top:10px;right:10px;pointer-events:auto}
-#controls{position:absolute;bottom:20px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end}
-#joy{width:116px;height:116px;border-radius:50%;background:#ffffff20;border:2px solid #ffffff70;position:relative;touch-action:none;pointer-events:auto}
-#stick{position:absolute;width:44px;height:44px;border-radius:50%;background:#ff3154;left:34px;top:34px}
-#actions{display:flex;gap:8px;pointer-events:auto}
-.action{width:70px;height:70px;border-radius:50%;background:#a51e38e8}
-#hint{position:absolute;bottom:145px;left:50%;transform:translateX(-50%);background:#101521e8;border-radius:10px;padding:9px 13px;font-size:12px;white-space:nowrap}
-#toast{position:fixed;z-index:30;top:45%;left:50%;transform:translate(-50%,-50%);background:#a51e38;padding:14px 18px;border-radius:12px;display:none;text-align:center}
-#modal{display:none;position:fixed;inset:0;z-index:20;background:#090a0ff5;padding:16px;overflow:auto}
-#modalContent{max-width:550px;margin:25px auto}
+#stats{position:absolute;top:12px;left:12px;background:#101827dd;padding:10px;border-radius:10px;font-size:12px}
+#gameMenu{position:absolute;right:12px;top:12px;pointer-events:auto}
+#hint{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);background:#111b2b;padding:10px;border-radius:10px;font-size:12px;white-space:nowrap}
+#controls{position:absolute;bottom:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end}
+#joy{width:110px;height:110px;border:2px solid #ffffff80;border-radius:50%;background:#ffffff20;position:relative;touch-action:none;pointer-events:auto}
+#stick{position:absolute;width:42px;height:42px;border-radius:50%;background:var(--red);left:32px;top:32px}
+.actions{display:flex;gap:7px;pointer-events:auto}
+.action{width:65px;height:65px;border-radius:50%;font-size:11px;padding:5px}
+#toast{display:none;position:fixed;z-index:50;top:45%;left:50%;transform:translate(-50%,-50%);background:#92283f;padding:15px;border-radius:12px;max-width:90%}
+#modal{display:none;position:fixed;inset:0;background:#050810f5;z-index:40;padding:20px;overflow:auto}
+#modalContent{max-width:550px;margin:35px auto}
 .close{float:right}
-.skinPreview{height:70px;border-radius:10px;margin-bottom:9px}
+@media(max-width:500px){.menu{grid-template-columns:1fr}.menu button:first-child{grid-column:auto}.grid{grid-template-columns:1fr 1fr}h1{font-size:29px}}
 </style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 </head>
 <body>
 
 <div id="mainPage" class="page active">
- <div class="logo">
-  <h1>PROJECT UNKNOWN</h1>
-  <p>6.2 ULTIMATE</p>
- </div>
- <div class="hero">
-  <h2>СИСТЕМА ГОТОВА</h2>
-  <p class="sub">Исследуй базу. Выполняй задания. Собирай экипировку. Создай собственную историю.</p>
- </div>
- <div class="menu">
-  <button onclick="startGame()">▶ ИГРАТЬ</button>
-  <button onclick="showPage('locationsPage')">📍 ЛОКАЦИИ И МИССИИ</button>
-  <button onclick="showPage('shopPage')">🛒 МАГАЗИН</button>
-  <button onclick="showPage('skinsPage')">👤 ПЕРСОНАЖ И СКИНЫ</button>
-  <button onclick="showPage('inventoryPage')">🎒 ИНВЕНТАРЬ</button>
-  <button onclick="showPage('profilePage')">📋 ПРОФИЛЬ</button>
-  <button onclick="openAdmin()">🔐 АДМИН-ПАНЕЛЬ</button>
- </div>
- <p class="sub" style="text-align:center">PROJECT UNKNOWN • 2026</p>
+<div class="wrap">
+<div class="logo">
+<h1>PROJECT UNKNOWN</h1>
+<p>6.3 ULTIMATE • SURVIVAL SYSTEM</p>
+</div>
+<div class="hero">
+<span class="pill">SYSTEM ONLINE</span>
+<h2 style="color:white">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ</h2>
+<p class="sub">Исследуй забытые комплексы. Развивай базу. Собирай снаряжение.</p>
+<b id="homeStats">500 UC • УРОВЕНЬ 1</b>
+</div>
+<div class="menu">
+<button onclick="startGame()">▶ ИГРАТЬ</button>
+<button onclick="showPage('missionsPage')">◈ МИССИИ</button>
+<button onclick="enterBase()">⌂ БАЗА</button>
+<button onclick="showPage('shopPage')">▣ МАГАЗИН</button>
+<button onclick="showPage('characterPage')">♙ ПЕРСОНАЖ</button>
+<button onclick="showPage('inventoryPage')">▤ ИНВЕНТАРЬ</button>
+<button onclick="showPage('profilePage')">◉ ПРОФИЛЬ</button>
+<button onclick="showPage('promoPage')">✦ ПРОМОКОДЫ</button>
+<button onclick="showPage('settingsPage')">⚙ НАСТРОЙКИ</button>
+<button onclick="openAdmin()">▣ АДМИН-ПАНЕЛЬ</button>
+</div>
+</div>
 </div>
 
-<div id="locationsPage" class="page">
- <button class="back" onclick="showPage('mainPage')">← НАЗАД</button>
- <h2>ЛОКАЦИИ И МИССИИ</h2>
- <p class="sub">Выбери задание, затем исследуй локацию в 3D.</p>
- <div id="missionList"></div>
-</div>
+<div id="missionsPage" class="page"><div class="wrap">
+<button class="back" onclick="showPage('mainPage')">← МЕНЮ</button>
+<h2>МИССИИ</h2><div id="missionList"></div>
+</div></div>
 
-<div id="shopPage" class="page">
- <button class="back" onclick="showPage('mainPage')">← НАЗАД</button>
- <h2>МАГАЗИН</h2>
- <p id="shopBalance"></p>
- <div id="shopList" class="grid"></div>
-</div>
+<div id="shopPage" class="page"><div class="wrap">
+<button class="back" onclick="showPage('mainPage')">← МЕНЮ</button>
+<h2>МАГАЗИН</h2><p id="shopBalance"></p><div id="shopList" class="grid"></div>
+</div></div>
 
-<div id="skinsPage" class="page">
- <button class="back" onclick="showPage('mainPage')">← НАЗАД</button>
- <h2>ПЕРСОНАЖ И СКИНЫ</h2>
- <p class="sub">Выбирай внешний вид своего оперативника.</p>
- <div id="skinList" class="grid"></div>
-</div>
+<div id="characterPage" class="page"><div class="wrap">
+<button class="back" onclick="showPage('mainPage')">← МЕНЮ</button>
+<h2>ПЕРСОНАЖ</h2><div id="skinList" class="grid"></div>
+</div></div>
 
-<div id="inventoryPage" class="page">
- <button class="back" onclick="showPage('mainPage')">← НАЗАД</button>
- <h2>ИНВЕНТАРЬ</h2>
- <div id="inventoryList"></div>
-</div>
+<div id="inventoryPage" class="page"><div class="wrap">
+<button class="back" onclick="showPage('mainPage')">← МЕНЮ</button>
+<h2>ИНВЕНТАРЬ</h2><div id="inventoryList"></div>
+</div></div>
 
-<div id="profilePage" class="page">
- <button class="back" onclick="showPage('mainPage')">← НАЗАД</button>
- <h2>ПРОФИЛЬ ИГРОКА</h2>
- <div id="profileInfo" class="card"></div>
- <button onclick="resetSave()">СБРОСИТЬ ЛОКАЛЬНЫЙ ПРОГРЕСС</button>
+<div id="profilePage" class="page"><div class="wrap">
+<button class="back" onclick="showPage('mainPage')">← МЕНЮ</button>
+<h2>ПРОФИЛЬ</h2><div id="profileInfo" class="card"></div>
+<div class="card">
+<h3>АККАУНТ</h3>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Пароль">
+<input id="nickname" placeholder="Игровой ник">
+<button onclick="signIn()">ВОЙТИ</button>
+<button onclick="signUp()">РЕГИСТРАЦИЯ</button>
+<button onclick="signOut()">ВЫЙТИ</button>
 </div>
+</div></div>
+
+<div id="promoPage" class="page"><div class="wrap">
+<button class="back" onclick="showPage('mainPage')">← МЕНЮ</button>
+<h2>ПРОМОКОДЫ</h2>
+<div class="card">
+<input id="promoInput" placeholder="ВВЕДИ ПРОМОКОД">
+<button onclick="redeemPromo()">АКТИВИРОВАТЬ</button>
+<p id="promoResult" class="sub"></p>
+</div>
+</div></div>
+
+<div id="settingsPage" class="page"><div class="wrap">
+<button class="back" onclick="showPage('mainPage')">← МЕНЮ</button>
+<h2>НАСТРОЙКИ</h2>
+<div class="card">
+<label>ГРАФИКА</label>
+<select id="quality">
+<option value="auto">Авто</option>
+<option value="low">Производительность</option>
+<option value="medium">Средняя</option>
+<option value="high">Высокая</option>
+</select>
+<label>ЧУВСТВИТЕЛЬНОСТЬ КАМЕРЫ</label>
+<input id="sensitivity" type="range" min="3" max="20" value="8">
+<label><input id="shadows" type="checkbox" style="width:auto"> Тени</label>
+<button onclick="applySettings()">СОХРАНИТЬ</button>
+</div>
+</div></div>
 
 <div id="gamePage" class="page">
- <div id="game"></div>
- <div id="hud">
-  <div id="stats"></div>
-  <button id="gameMenu" onclick="showPage('mainPage')">МЕНЮ</button>
-  <div id="hint">Исследуй базу</div>
-  <div id="controls">
-   <div id="joy"><div id="stick"></div></div>
-   <div id="actions">
-    <button class="action" onclick="interact()">ДЕЙСТВИЕ</button>
-    <button class="action" onclick="jump()">ПРЫЖОК</button>
-   </div>
-  </div>
- </div>
+<div id="game"></div>
+<div id="hud">
+<div id="stats"></div>
+<button id="gameMenu" onclick="showPage('mainPage')">МЕНЮ</button>
+<div id="hint">Исследуй локацию</div>
+<div id="controls">
+<div id="joy"><div id="stick"></div></div>
+<div class="actions">
+<button class="action" onclick="toggleRun()" id="runButton">БЕГ</button>
+<button class="action" onclick="interact()">ДЕЙСТВИЕ</button>
+<button class="action" onclick="jump()">ПРЫЖОК</button>
+</div>
+</div>
+</div>
 </div>
 
-<div id="modal">
- <button class="close" onclick="closeModal()">ЗАКРЫТЬ ✕</button>
- <div id="modalContent"></div>
-</div>
+<div id="modal"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div>
 <div id="toast"></div>
-
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
 
 <script type="module">
 import * as THREE from 'three';
@@ -133,374 +169,621 @@ import * as THREE from 'three';
 const SUPABASE_URL='https://fasllmhxvdnchhkmopzp.supabase.co';
 const SUPABASE_KEY='sb_publishable_Js8a1-twRVgSYTOT4R3pqQ_ErhCTdvl';
 
-let supabase=null;
-let session=null;
-let admin=false;
+let supabase=null,session=null,isAdmin=false;
 
-const saveKey='project_unknown_62';
-let data={coins:500,xp:0,level:1,skin:0,owned:[0],items:[],completed:[]};
+let data={
+coins:500,xp:0,level:1,skin:0,
+owned:[0],items:[],completed:[],furniture:[],history:[]
+};
+
 try{
- const old=JSON.parse(localStorage.getItem(saveKey)||'null');
- if(old)data={...data,...old};
+const old=JSON.parse(localStorage.getItem('project_unknown_62')||'null');
+if(old)data={...data,...old};
 }catch(e){}
 
 const skins=[
- {name:'Оперативник',price:0,color:0x39465b},
- {name:'Красный призрак',price:300,color:0x9f203c},
- {name:'Снежный боец',price:500,color:0xb9c9d9},
- {name:'Золотой агент',price:1000,color:0xc99b32},
- {name:'Тёмный эксперимент',price:1500,color:0x251b39},
- {name:'Неоновый охотник',price:2000,color:0x1d9d91}
+{name:'Оперативник',price:0,color:0x39465b},
+{name:'Красный призрак',price:300,color:0x9f203c},
+{name:'Снежный боец',price:500,color:0xb9c9d9},
+{name:'Золотой агент',price:1000,color:0xc99b32},
+{name:'Тёмный эксперимент',price:1500,color:0x251b39},
+{name:'Неоновый охотник',price:2000,color:0x1d9d91}
 ];
 
 const products=[
- {name:'Военный ящик',price:100},
- {name:'Неоновая лампа',price:150},
- {name:'Терминал',price:250},
- {name:'Большой контейнер',price:300},
- {name:'Настенный экран',price:350},
- {name:'Элитный стол',price:400}
+{name:'Военный контейнер',price:100,icon:'▣',position:[-5,-4]},
+{name:'Неоновая лампа',price:150,icon:'✧',position:[5,-4]},
+{name:'Терминал',price:250,icon:'▤',position:[-5,4]},
+{name:'Большой контейнер',price:300,icon:'▥',position:[5,4]},
+{name:'Настенный экран',price:350,icon:'▣',position:[0,-7]},
+{name:'Элитный стол',price:400,icon:'▦',position:[0,7]}
 ];
 
 const missions=[
- {id:'lab',name:'Заброшенная лаборатория',desc:'Найди терминал и восстанови исследовательскую систему.',reward:150},
- {id:'power',name:'Энергостанция',desc:'Найди генератор и запусти его.',reward:200},
- {id:'server',name:'Серверная',desc:'Исследуй серверную и активируй главный терминал.',reward:250},
- {id:'bunker',name:'Подземный сектор',desc:'Найди секретный контейнер.',reward:300}
+{id:'lab',name:'Исследовательский комплекс',desc:'Найди архивный модуль, восстанови питание и активируй терминал.',reward:180,steps:['Найти архивный модуль','Включить резервное питание','Активировать терминал'],theme:0x24384a},
+{id:'power',name:'Промышленная зона',desc:'Исследуй цех и запусти управляющую систему.',reward:220,steps:['Осмотреть цех','Найти энергетический блок','Запустить систему'],theme:0x493b2d},
+{id:'server',name:'Секретная лаборатория',desc:'Найди серверные данные и открой архив.',reward:260,steps:['Найти серверный модуль','Синхронизировать узел','Открыть архив'],theme:0x302b4c},
+{id:'bunker',name:'Подземный бункер',desc:'Исследуй сектор и запусти аварийную систему.',reward:300,steps:['Исследовать сектор','Найти блок управления','Запустить систему'],theme:0x293b39},
+{id:'building',name:'Заброшенное здание',desc:'Исследуй помещения и восстанови доступ к архиву.',reward:240,steps:['Исследовать первый этаж','Найти модуль','Активировать архив'],theme:0x3d3434}
 ];
+
+let currentMission=null,step=0;
+let scene,camera,renderer,player,body;
+let worldObjects=[];
+let yaw=0,moveX=0,moveY=0,jumpHeight=0,jumpVelocity=0,running=false;
+let clock=new THREE.Clock(),nearObject=null;
+let sensitivity=.08;
 
 const $=id=>document.getElementById(id);
 
+function toast(message){
+$('toast').textContent=message;
+$('toast').style.display='block';
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>$('toast').style.display='none',2200);
+}
+
 function save(){
- localStorage.setItem(saveKey,JSON.stringify(data));
- updateUI();
+localStorage.setItem('project_unknown_63',JSON.stringify(data));
+updateUI();
 }
-function toast(s){
- $('toast').textContent=s;
- $('toast').style.display='block';
- setTimeout(()=>$('toast').style.display='none',1800);
-}
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(id).classList.add('active');
- if(id==='shopPage')renderShop();
- if(id==='skinsPage')renderSkins();
- if(id==='inventoryPage')renderInventory();
- if(id==='profilePage')renderProfile();
- if(id==='locationsPage')renderMissions();
- if(id==='gamePage')setTimeout(resizeGame,100);
-}
+
 function updateUI(){
- $('stats').innerHTML=`УРОВЕНЬ ${data.level}<br>UC: ${data.coins}<br>XP: ${data.xp}`;
- $('shopBalance').textContent='Твои UC: '+data.coins;
+$('homeStats').textContent=`${data.coins} UC • УРОВЕНЬ ${data.level}`;
+$('stats').innerHTML=`УРОВЕНЬ ${data.level}<br>${data.coins} UC<br>${data.xp} XP`;
+$('shopBalance').textContent='БАЛАНС: '+data.coins+' UC';
 }
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+$(id).classList.add('active');
+if(id==='missionsPage')renderMissions();
+if(id==='shopPage')renderShop();
+if(id==='characterPage')renderSkins();
+if(id==='inventoryPage')renderInventory();
+if(id==='profilePage')renderProfile();
+if(id==='gamePage')resizeGame();
+}
+
 window.showPage=showPage;
-window.startGame=()=>{showPage('gamePage');if(!scene)init3D();};
-window.closeModal=()=>{$('modal').style.display='none';};
+
+window.closeModal=()=>{$('modal').style.display='none'};
 
 function renderMissions(){
- $('missionList').innerHTML=missions.map(m=>`
- <div class="card">
- <b>${m.name}</b><p class="sub">${m.desc}</p>
- <p>Награда: ${m.reward} UC</p>
- <button onclick="enterMission('${m.id}')">${data.completed.includes(m.id)?'ВЫПОЛНЕНО':'ОТПРАВИТЬСЯ'}</button>
- </div>`).join('');
+$('missionList').innerHTML=missions.map(m=>`
+<div class="card">
+<h3>${m.name}</h3>
+<p class="sub">${m.desc}</p>
+<p>Награда: ${m.reward} UC</p>
+<button onclick="enterMission('${m.id}')">ВОЙТИ В ЛОКАЦИЮ</button>
+</div>`).join('');
 }
+
 function renderShop(){
- $('shopList').innerHTML=products.map((p,i)=>`
- <div class="card"><b>${p.name}</b><p>${p.price} UC</p>
- <button onclick="buyItem(${i})">КУПИТЬ</button></div>`).join('');
- updateUI();
+$('shopList').innerHTML=products.map((p,i)=>`
+<div class="card">
+<div class="preview">${p.icon}</div>
+<b>${p.name}</b>
+<p>${p.price} UC</p>
+<button onclick="buyItem(${i})">КУПИТЬ</button>
+</div>`).join('');
 }
+
 function renderSkins(){
- $('skinList').innerHTML=skins.map((s,i)=>`
- <div class="card">
- <div class="skinPreview" style="background:#${s.color.toString(16).padStart(6,'0')}"></div>
- <b>${s.name}</b><p>${s.price===0?'Бесплатно':s.price+' UC'}</p>
- <button onclick="chooseSkin(${i})">${data.skin===i?'НАДЕТ':'ВЫБРАТЬ'}</button>
- </div>`).join('');
+$('skinList').innerHTML=skins.map((s,i)=>`
+<div class="card">
+<div class="preview" style="background:#${s.color.toString(16)}">♙</div>
+<b>${s.name}</b>
+<p>${s.price} UC</p>
+<button onclick="chooseSkin(${i})">${data.skin===i?'ЭКИПИРОВАНО':data.owned.includes(i)?'НАДЕТЬ':'КУПИТЬ'}</button>
+</div>`).join('');
 }
+
 function renderInventory(){
- $('inventoryList').innerHTML='<div class="card">Открытые скины: '+data.owned.length+'</div>'+
- (data.items.map(x=>`<div class="card">${x}</div>`).join('')||'<p class="sub">Инвентарь пока пуст.</p>');
+$('inventoryList').innerHTML=
+`<div class="card">Предметов: ${data.items.length}<br>Мебели: ${data.furniture.length}</div>`+
+data.items.map(x=>`<div class="card">${x}</div>`).join('')+
+data.furniture.map(x=>`<div class="card">${x}</div>`).join('');
 }
+
 function renderProfile(){
- $('profileInfo').innerHTML=`Уровень: ${data.level}<br>UC: ${data.coins}<br>XP: ${data.xp}<br>Выполнено миссий: ${data.completed.length}/${missions.length}`;
+$('profileInfo').innerHTML=`
+<b>УРОВЕНЬ ${data.level}</b><br>
+Опыт: ${data.xp}<br>
+Баланс: ${data.coins} UC<br>
+Миссий пройдено: ${data.completed.length}<br>
+Покупок: ${data.history.length}<br>
+Аккаунт: ${session?.user?.email||'Не выполнен вход'}`;
 }
+
 window.buyItem=i=>{
- const p=products[i];
- if(data.coins<p.price)return toast('Недостаточно UC');
- data.coins-=p.price;data.items.push(p.name);save();renderShop();toast('Предмет куплен');
+let p=products[i];
+if(data.coins<p.price)return toast('Недостаточно UC');
+data.coins-=p.price;
+data.items.push(p.name);
+data.furniture.push(p.name);
+data.history.push({name:p.name,price:p.price,date:Date.now()});
+save();renderShop();
+toast('Предмет куплен');
 };
+
 window.chooseSkin=i=>{
- if(!data.owned.includes(i)){
-  if(data.coins<skins[i].price)return toast('Недостаточно UC');
-  data.coins-=skins[i].price;data.owned.push(i);
- }
- data.skin=i;save();applySkin();renderSkins();toast('Скин экипирован');
-};
-window.resetSave=()=>{
- if(confirm('Сбросить прогресс на этом устройстве?')){
-  localStorage.removeItem(saveKey);location.reload();
- }
+if(!data.owned.includes(i)){
+if(data.coins<skins[i].price)return toast('Недостаточно UC');
+data.coins-=skins[i].price;
+data.owned.push(i);
+}
+data.skin=i;
+save();
+applySkin();
+renderSkins();
 };
 
-let scene,camera,renderer,player,body,head;
-let worldObjects=[],nearObject=null;
-let yaw=0,moveX=0,moveY=0,jumpY=0,jumpV=0;
-let clock=new THREE.Clock();
-let locationId='base';
+window.startGame=()=>{
+currentMission=null;
+showPage('gamePage');
+if(!scene)init3D();else buildWorld();
+};
 
-function material(color,roughness=.85){
- return new THREE.MeshStandardMaterial({color,roughness});
+window.enterBase=()=>{
+currentMission=null;
+showPage('gamePage');
+if(!scene)init3D();else buildWorld();
+};
+
+window.enterMission=id=>{
+currentMission=missions.find(m=>m.id===id);
+step=0;
+showPage('gamePage');
+if(!scene)init3D();else buildWorld();
+toast('Локация загружена');
+};
+
+function material(color,roughness=.8){
+return new THREE.MeshStandardMaterial({color,roughness});
 }
-function cube(x,y,z,w,h,d,color,parent=scene){
- const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color));
- o.position.set(x,y,z);parent.add(o);return o;
+
+function box(parent,x,y,z,w,h,d,color){
+let mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color));
+mesh.position.set(x,y,z);
+mesh.castShadow=true;
+mesh.receiveShadow=true;
+parent.add(mesh);
+return mesh;
 }
+
+function addInteract(name,x,z,id,color=0x354b61){
+let group=new THREE.Group();
+group.position.set(x,0,z);
+box(group,0,.65,0,1.2,1.3,.9,color);
+box(group,0,1.35,0,1.3,.12,1,0x182638);
+let lamp=new THREE.Mesh(new THREE.BoxGeometry(.4,.15,.04),new THREE.MeshBasicMaterial({color:0xff3154}));
+lamp.position.set(0,1,.47);
+group.add(lamp);
+scene.add(group);
+worldObjects.push({name,id,group});
+}
+
+function room(x,z,w,d,color){
+box(scene,x,-.2,z,w,.4,d,color);
+let wall=0x344354;
+box(scene,x,2,z-d/2,w,4,.25,wall);
+box(scene,x-w/2,2,z,.25,4,d,wall);
+box(scene,x+w/2,2,z,.25,4,d,wall);
+box(scene,x,2,z+d/2,w,4,.25,wall);
+}
+
 function makePlayer(){
- player=new THREE.Group();scene.add(player);
- body=cube(0,1.25,0,.65,1,.38,skins[data.skin].color,player);
- head=new THREE.Mesh(new THREE.SphereGeometry(.25,20,16),material(0xc59b7b));
- head.position.y=2.05;player.add(head);
- const vest=cube(0,1.28,.2,.7,.55,.2,0x202a31,player);
- const helmet=new THREE.Mesh(new THREE.SphereGeometry(.28,20,12,0,Math.PI*2,0,Math.PI/2),material(0x222c38));
- helmet.position.y=2.15;player.add(helmet);
- for(const x of [-.2,.2])cube(x,.48,0,.22,.75,.25,0x252c37,player);
+player=new THREE.Group();
+scene.add(player);
+body=box(player,0,1.2,0,.65,1,.4,skins[data.skin].color);
+let head=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),material(0xb98e73));
+head.position.y=2;
+player.add(head);
+box(player,0,1.3,.2,.7,.45,.2,0x26313d);
+let helmet=new THREE.Mesh(new THREE.SphereGeometry(.27,16,12,0,Math.PI*2,0,Math.PI/2),material(0x283747));
+helmet.position.y=2.15;
+player.add(helmet);
+for(let x of [-.2,.2])box(player,x,.45,0,.2,.7,.25,0x202b37);
+applySkin();
 }
+
 function applySkin(){
- if(body)body.material.color.setHex(skins[data.skin].color);
+if(body)body.material.color.setHex(skins[data.skin].color);
 }
-function label(text,x,y,z){
- const c=document.createElement('canvas');c.width=512;c.height=128;
- const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.font='bold 40px Arial';ctx.textAlign='center';ctx.fillText(text,256,75);
- const tex=new THREE.CanvasTexture(c);
- const m=new THREE.Mesh(new THREE.PlaneGeometry(3.5,.85),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
- m.position.set(x,y,z);scene.add(m);
+
+function buildBase(){
+room(0,0,34,30,0x252f3d);
+
+for(let x=-12;x<=12;x+=6){
+box(scene,x,3,-14,.12,6,.12,0x66758a);
 }
-function clearObjects(){
- worldObjects.forEach(o=>scene.remove(o.group));
- worldObjects=[];
+
+const rooms=[
+[-10,-8,'ЦЕНТРАЛЬНЫЙ ЗАЛ'],
+[10,-8,'КОМНАТА ПЕРСОНАЖА'],
+[-10,8,'ОРУЖЕЙНАЯ'],
+[10,8,'СКЛАД'],
+[0,-8,'УЛУЧШЕНИЯ'],
+[0,8,'НАГРАДЫ']
+];
+
+rooms.forEach(([x,z])=>{
+box(scene,x,0,z,7,.12,6,0x344458);
+});
+
+addInteract('Терминал миссий',0,-10,'missions');
+addInteract('Мастерская',-10,-8,'shop');
+addInteract('Система базы',10,-8,'base');
+addInteract('Комната персонажа',10,2,'character');
+addInteract('Склад',10,10,'storage');
+addInteract('Улучшения',-10,2,'upgrade');
+addInteract('Секретная комната',0,12,'secret',0x493b52);
+
+products.forEach((p,i)=>{
+if(data.furniture.includes(p.name)){
+let [x,z]=p.position;
+box(scene,x,.7,z,1.8,1.4,1.3,i===1?0x36aeb0:0x687789);
 }
-function interactable(name,x,z,color,id){
- const g=new THREE.Group();g.position.set(x,0,z);
- cube(0,.65,0,1.3,1.3,.9,color,g);
- cube(0,1.35,0,1.4,.12,1,0x263246,g);
- cube(0,1.05,.48,.45,.2,.05,0xff3154,g);
- scene.add(g);
- worldObjects.push({name,group:g,id});
- label(name,x,2.1,z);
+});
+
+player.position.set(0,0,4);
 }
+
+function buildMission(){
+room(0,0,32,30,0x1c2634);
+for(let x=-12;x<=12;x+=6){
+box(scene,x,1.8,-12,2.8,3,.25,currentMission.theme);
+box(scene,x,1.8,12,2.8,3,.25,currentMission.theme);
+}
+for(let z=-9;z<=9;z+=6){
+box(scene,-15,1.8,z,.25,3,3,currentMission.theme);
+box(scene,15,1.8,z,.25,3,3,currentMission.theme);
+}
+for(let i=0;i<9;i++){
+let x=(i%3-1)*8;
+let z=(Math.floor(i/3)-1)*7;
+box(scene,x,.15,z,2,.3,2,0x394858);
+}
+const positions=[[-9,-7],[8,4],[0,-1]];
+currentMission.steps.forEach((s,i)=>{
+addInteract(s,positions[i][0],positions[i][1],'step'+i,0x354f63);
+});
+addInteract('ВЫХОД',0,11,'exit',0x3c594b);
+player.position.set(0,0,8);
+}
+
 function buildWorld(){
- clearObjects();
- const floor=cube(0,-.3,0,40,.5,40,0x252c37);
- for(let x=-18;x<=18;x+=6){
-  cube(x,3,-18,.15,6,.15,0x465267);
-  cube(x,3,18,.15,6,.15,0x465267);
- }
- cube(0,3,-18,38,.2,.2,0x465267);
- cube(0,3,18,38,.2,.2,0x465267);
- for(let i=-15;i<=15;i+=5)cube(i,5,-17,2,.1,.5,0xff3154);
- cube(-8,1.5,-6,5,3,1,0x303d50);
- cube(8,1.5,-6,5,3,1,0x303d50);
- cube(-8,1.5,7,5,3,1,0x303d50);
- cube(8,1.5,7,5,3,1,0x303d50);
- if(locationId==='base'){
-  interactable('Терминал миссий',0,-5,0x263f58,'missions');
-  interactable('Мастерская',-8,1,0x46536a,'shop');
-  interactable('Система базы',8,1,0x334b50,'base');
- }else{
-  interactable('ЦЕЛЬ МИССИИ',0,-4,0x3b526a,locationId);
-  interactable('Дополнительный объект',5,4,0x47505f,locationId);
- }
- player.position.set(0,0,5);
+worldObjects.forEach(o=>scene.remove(o.group));
+worldObjects=[];
+if(currentMission)buildMission();
+else buildBase();
 }
+
 function init3D(){
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x090d17);
- scene.fog=new THREE.Fog(0x090d17,20,70);
- camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,100);
- renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
- renderer.setSize(innerWidth,innerHeight);
- $('game').appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xc5d8ff,0x252535,2));
- const light=new THREE.DirectionalLight(0xffffff,2.1);
- light.position.set(5,12,7);scene.add(light);
- makePlayer();buildWorld();animate();
+scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0a111d);
+scene.fog=new THREE.Fog(0x0a111d,24,62);
+
+camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,120);
+
+renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.4));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=false;
+$('game').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xb9d6ff,0x20202a,1.6));
+
+let light=new THREE.DirectionalLight(0xffe4c2,2);
+light.position.set(-8,15,7);
+scene.add(light);
+
+makePlayer();
+buildWorld();
+animate();
 }
+
 function animate(){
- requestAnimationFrame(animate);
- if(!renderer)return;
- const dt=Math.min(clock.getDelta(),.04);
- if(moveX||moveY){
-  const forward=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw));
-  const right=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));
-  const dir=forward.multiplyScalar(-moveY).add(right.multiplyScalar(moveX));
-  if(dir.length()>0)dir.normalize();
-  player.position.addScaledVector(dir,dt*4.5);
-  if(dir.length()>.1)player.rotation.y=Math.atan2(dir.x,dir.z);
- }
- if(jumpY>0||jumpV>0){
-  jumpY+=jumpV*dt;jumpV-=14*dt;
-  if(jumpY<0){jumpY=0;jumpV=0;}
- }
- player.position.y=jumpY;
- const target=player.position.clone().add(new THREE.Vector3(0,1,0));
- camera.position.copy(target).add(new THREE.Vector3(Math.sin(yaw)*7,4,Math.cos(yaw)*7));
- camera.lookAt(target);
- let closest=null,distance=3.5;
- for(const o of worldObjects){
-  const d=player.position.distanceTo(o.group.position);
-  if(d<distance){distance=d;closest=o;}
- }
- nearObject=closest;
- $('hint').textContent=closest?'ДЕЙСТВИЕ: '+closest.name:'Исследуй помещение';
- renderer.render(scene,camera);
+requestAnimationFrame(animate);
+if(!renderer)return;
+
+let dt=Math.min(clock.getDelta(),.04);
+
+if(moveX||moveY){
+let forward=new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw));
+let right=new THREE.Vector3(Math.cos(yaw),0,Math.sin(yaw));
+let direction=forward.multiplyScalar(-moveY).add(right.multiplyScalar(moveX));
+if(direction.length()>0)direction.normalize();
+player.position.addScaledVector(direction,dt*(running?7:4));
+if(direction.length()>.1)player.rotation.y=Math.atan2(direction.x,direction.z);
 }
+
+if(jumpHeight>0||jumpVelocity>0){
+jumpHeight+=jumpVelocity*dt;
+jumpVelocity-=14*dt;
+if(jumpHeight<0){jumpHeight=0;jumpVelocity=0;}
+}
+player.position.y=jumpHeight;
+
+let target=player.position.clone().add(new THREE.Vector3(0,1,0));
+camera.position.copy(target).add(new THREE.Vector3(Math.sin(yaw)*7,4,Math.cos(yaw)*7));
+camera.lookAt(target);
+
+nearObject=null;
+let closest=3.5;
+for(let o of worldObjects){
+let d=player.position.distanceTo(o.group.position);
+if(d<closest){closest=d;nearObject=o;}
+}
+
+$('hint').textContent=nearObject?'ДЕЙСТВИЕ: '+nearObject.name:'Исследуй территорию';
+renderer.render(scene,camera);
+}
+
 function resizeGame(){
- if(!renderer||!camera)return;
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
+if(!renderer)return;
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
 }
 window.addEventListener('resize',resizeGame);
 
-function enterMission(id){
- locationId=id;
- showPage('gamePage');
- if(!scene)init3D();else buildWorld();
- toast('Локация загружена');
-}
-window.enterMission=enterMission;
-window.jump=()=>{if(jumpY===0)jumpV=6;};
-window.interact=()=>{
- if(!nearObject)return toast('Подойди ближе к объекту');
- if(nearObject.id==='missions'){showPage('locationsPage');return;}
- if(nearObject.id==='shop'){showPage('shopPage');return;}
- if(nearObject.id==='base'){locationId='base';buildWorld();return;}
- if(nearObject.id===locationId){
-  const m=missions.find(x=>x.id===locationId);
-  if(!m||data.completed.includes(locationId))return toast('Миссия уже выполнена');
-  data.completed.push(locationId);data.coins+=m.reward;data.xp+=100;
-  data.level=1+Math.floor(data.xp/500);
-  save();toast('МИССИЯ ВЫПОЛНЕНА! +'+m.reward+' UC');
- }
+window.jump=()=>{
+if(jumpHeight===0)jumpVelocity=6;
 };
+
+window.toggleRun=()=>{
+running=!running;
+$('runButton').textContent=running?'БЕГ ВКЛ':'БЕГ';
+};
+
+window.interact=()=>{
+if(!nearObject)return toast('Подойди ближе к объекту');
+
+let id=nearObject.id;
+
+if(id==='missions'){showPage('missionsPage');return;}
+if(id==='shop'){showPage('shopPage');return;}
+if(id==='base'){currentMission=null;buildWorld();return;}
+
+if(!currentMission){
+toast('Объект базы активирован');
+return;
+}
+
+if(id==='exit'){
+if(step<currentMission.steps.length)return toast('Выполни все этапы');
+completeMission();
+return;
+}
+
+if(id.startsWith('step')){
+let n=Number(id.slice(4));
+if(n!==step)return toast('Сначала выполни предыдущий этап');
+step++;
+toast('Этап выполнен: '+currentMission.steps[n]);
+$('hint').textContent='ПРОГРЕСС '+step+'/'+currentMission.steps.length;
+}
+};
+
+function completeMission(){
+let m=currentMission;
+if(!data.completed.includes(m.id)){
+data.completed.push(m.id);
+data.coins+=m.reward;
+data.xp+=150;
+data.level=1+Math.floor(data.xp/500);
+save();
+}
+toast('МИССИЯ ЗАВЕРШЕНА');
+currentMission=null;
+showPage('missionsPage');
+}
 
 const joy=$('joy'),stick=$('stick');
 let joyActive=false;
-function joyMove(e){
- const r=joy.getBoundingClientRect();
- let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
- const max=36,len=Math.hypot(dx,dy);
- if(len>max){dx=dx/len*max;dy=dy/len*max;}
- stick.style.transform=`translate(${dx}px,${dy}px)`;
- moveX=dx/max;moveY=dy/max;
+
+function moveJoy(e){
+let r=joy.getBoundingClientRect();
+let dx=e.clientX-(r.left+r.width/2);
+let dy=e.clientY-(r.top+r.height/2);
+let max=34,len=Math.hypot(dx,dy);
+if(len>max){dx=dx/len*max;dy=dy/len*max;}
+stick.style.transform=`translate(${dx}px,${dy}px)`;
+moveX=dx/max;
+moveY=dy/max;
 }
-joy.addEventListener('pointerdown',e=>{joyActive=true;joy.setPointerCapture(e.pointerId);joyMove(e);});
-joy.addEventListener('pointermove',e=>{if(joyActive)joyMove(e);});
-function joyEnd(){joyActive=false;moveX=0;moveY=0;stick.style.transform='';}
-joy.addEventListener('pointerup',joyEnd);
-joy.addEventListener('pointercancel',joyEnd);
+
+joy.addEventListener('pointerdown',e=>{
+joyActive=true;
+joy.setPointerCapture(e.pointerId);
+moveJoy(e);
+});
+joy.addEventListener('pointermove',e=>{if(joyActive)moveJoy(e);});
+function stopJoy(){
+joyActive=false;
+moveX=moveY=0;
+stick.style.transform='';
+}
+joy.addEventListener('pointerup',stopJoy);
+joy.addEventListener('pointercancel',stopJoy);
 
 let cameraPointer=null,lastX=0;
 $('game').addEventListener('pointerdown',e=>{
- if(e.clientX<145&&e.clientY>innerHeight-160)return;
- cameraPointer=e.pointerId;lastX=e.clientX;
+cameraPointer=e.pointerId;
+lastX=e.clientX;
 });
 $('game').addEventListener('pointermove',e=>{
- if(cameraPointer===e.pointerId){yaw-=(e.clientX-lastX)*.008;lastX=e.clientX;}
-});
-$('game').addEventListener('pointerup',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
-
-/* SUPABASE AUTH */
-async function loadSupabase(){
- try{
-  const lib=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-  supabase=lib.createClient(SUPABASE_URL,SUPABASE_KEY);
-  const {data:d}=await supabase.auth.getSession();
-  session=d.session;
- }catch(e){console.warn('Supabase unavailable',e);}
+if(cameraPointer===e.pointerId){
+yaw-=(e.clientX-lastX)*sensitivity;
+lastX=e.clientX;
 }
-await loadSupabase();
+});
+$('game').addEventListener('pointerup',()=>cameraPointer=null);
+$('game').addEventListener('pointercancel',()=>cameraPointer=null);
 
-/* ADMIN PANEL */
+async function connectSupabase(){
+try{
+const lib=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+supabase=lib.createClient(SUPABASE_URL,SUPABASE_KEY);
+const {data:d}=await supabase.auth.getSession();
+session=d.session;
+supabase.auth.onAuthStateChange((_event,s)=>{session=s;updateUI();});
+}catch(e){console.warn('Supabase unavailable',e);}
+}
+await connectSupabase();
+
+window.signIn=async()=>{
+if(!supabase)return toast('Supabase недоступен');
+let {data,error}=await supabase.auth.signInWithPassword({
+email:$('email').value.trim(),
+password:$('password').value
+});
+if(error)return toast(error.message);
+session=data.session;
+renderProfile();
+toast('Вход выполнен');
+};
+
+window.signUp=async()=>{
+if(!supabase)return toast('Supabase недоступен');
+let {error}=await supabase.auth.signUp({
+email:$('email').value.trim(),
+password:$('password').value,
+options:{data:{nickname:$('nickname').value.trim()}}
+});
+if(error)return toast(error.message);
+toast('Регистрация отправлена');
+};
+
+window.signOut=async()=>{
+if(supabase)await supabase.auth.signOut();
+session=null;
+renderProfile();
+};
+
+window.redeemPromo=async()=>{
+let code=$('promoInput').value.trim().toUpperCase();
+if(!supabase||!session){
+$('promoResult').textContent='Для активации нужен вход в аккаунт.';
+return;
+}
+let {data,error}=await supabase.rpc('redeem_promo_code',{p_code:code});
+if(error){
+$('promoResult').textContent='Серверная функция активации не настроена. Награда не начислена.';
+return;
+}
+$('promoResult').textContent=data?.message||'Запрос обработан.';
+};
+
+window.applySettings=()=>{
+sensitivity=Number($('sensitivity').value)/100;
+localStorage.setItem('pu_quality',$('quality').value);
+localStorage.setItem('pu_shadows',$('shadows').checked);
+toast('Настройки сохранены');
+};
+
 window.openAdmin=async()=>{
- $('modal').style.display='block';
- const c=$('modalContent');
- c.innerHTML='<h2>АДМИН-ПАНЕЛЬ</h2><p class="sub">Проверяем права администратора...</p>';
- if(!supabase){
-  c.innerHTML='<h2>АДМИН-ПАНЕЛЬ</h2><p>Не удалось подключиться к Supabase.</p>';
-  return;
- }
- if(!session){
-  c.innerHTML=`
-   <h2>ВХОД АДМИНИСТРАТОРА</h2>
-   <input id="adminEmail" placeholder="Email аккаунта">
-   <input id="adminPassword" type="password" placeholder="Пароль">
-   <button onclick="adminLogin()">ВОЙТИ</button>`;
-  return;
- }
- const {data:r,error}=await supabase.rpc('is_admin');
- if(error||r!==true){
-  c.innerHTML='<h2>ДОСТУП ЗАПРЕЩЁН</h2><p>Аккаунт не подтверждён как администратор.</p>';
-  return;
- }
- admin=true;
- c.innerHTML=`
-  <h2>АДМИН-ПАНЕЛЬ</h2>
-  <div class="card"><b>Управление промокодами</b>
-   <input id="promoCode" placeholder="Новый промокод">
-   <input id="promoReward" type="number" placeholder="Награда UC">
-   <input id="promoMax" type="number" placeholder="Максимум активаций">
-   <button onclick="createPromo()">СОЗДАТЬ ПРОМОКОД</button>
-  </div>
-  <button onclick="loadPromos()">ОБНОВИТЬ СПИСОК</button>
-  <div id="promoList"></div>
-  <p class="sub">Изменение баланса игроков будет добавлено после подтверждения структуры таблицы профилей.</p>
-  <button onclick="adminLogout()">ВЫЙТИ ИЗ АККАУНТА</button>`;
- await loadPromos();
+$('modal').style.display='block';
+let c=$('modalContent');
+
+if(!supabase){
+c.innerHTML='<h2>SUPABASE НЕДОСТУПЕН</h2>';
+return;
+}
+
+if(!session){
+c.innerHTML=`
+<h2>АДМИН-ПАНЕЛЬ</h2>
+<p class="sub">Войди в существующий аккаунт администратора.</p>
+<input id="adminEmail" placeholder="Email">
+<input id="adminPassword" type="password" placeholder="Пароль">
+<button onclick="adminLogin()">ВОЙТИ</button>`;
+return;
+}
+
+let {data,error}=await supabase.rpc('is_admin');
+if(error||data!==true){
+c.innerHTML='<h2>ДОСТУП ЗАПРЕЩЁН</h2>';
+return;
+}
+
+isAdmin=true;
+c.innerHTML=`
+<h2>АДМИН-ПАНЕЛЬ</h2>
+<div class="card">
+<h3>СОЗДАТЬ ПРОМОКОД</h3>
+<input id="newCode" placeholder="КОД">
+<input id="newReward" type="number" placeholder="НАГРАДА UC">
+<input id="newMax" type="number" placeholder="ЛИМИТ">
+<button onclick="createPromo()">СОЗДАТЬ</button>
+</div>
+<button onclick="loadPromos()">ОБНОВИТЬ СПИСОК</button>
+<div id="promoAdminList"></div>
+<p class="sub">Управление игроками и балансом требует отдельных защищённых серверных функций.</p>
+<button onclick="adminLogout()">ВЫЙТИ</button>`;
+await loadPromos();
 };
+
 window.adminLogin=async()=>{
- const email=$('adminEmail').value.trim();
- const password=$('adminPassword').value;
- const {data,error}=await supabase.auth.signInWithPassword({email,password});
- if(error)return toast('Ошибка входа: '+error.message);
- session=data.session;
- openAdmin();
+let {data,error}=await supabase.auth.signInWithPassword({
+email:$('adminEmail').value.trim(),
+password:$('adminPassword').value
+});
+if(error)return toast(error.message);
+session=data.session;
+openAdmin();
 };
+
 window.adminLogout=async()=>{
- await supabase.auth.signOut();session=null;admin=false;closeModal();toast('Вы вышли');
+await supabase.auth.signOut();
+session=null;
+isAdmin=false;
+closeModal();
 };
+
 window.createPromo=async()=>{
- if(!admin)return toast('Нет прав администратора');
- const code=$('promoCode').value.trim().toUpperCase();
- const reward=Number($('promoReward').value);
- const max_uses=Number($('promoMax').value);
- if(!code||!Number.isInteger(reward)||reward<1||!Number.isInteger(max_uses)||max_uses<1)return toast('Проверь поля');
- const {error}=await supabase.from('promo_codes').insert({code,reward,max_uses,active:true});
- if(error)return toast('Ошибка: '+error.message);
- toast('Промокод создан');loadPromos();
+if(!isAdmin)return;
+let code=$('newCode').value.trim().toUpperCase();
+let reward=Number($('newReward').value);
+let max_uses=Number($('newMax').value);
+if(!code||reward<1||max_uses<1)return toast('Проверь значения');
+let {error}=await supabase.from('promo_codes').insert({
+code,reward,max_uses,active:true
+});
+if(error)return toast(error.message);
+toast('Промокод создан');
+loadPromos();
 };
+
 window.loadPromos=async()=>{
- if(!admin)return;
- const {data,error}=await supabase.from('promo_codes').select('id,code,reward,max_uses,used_count,active').order('id',{ascending:false});
- if(error){$('promoList').innerHTML='Ошибка загрузки: '+error.message;return;}
- $('promoList').innerHTML=data.map(p=>`
-  <div class="card">
-   <b>${p.code}</b><br>
-   Награда: ${p.reward} UC<br>
-   Использовано: ${p.used_count}/${p.max_uses}<br>
-   Статус: ${p.active?'Активен':'Отключён'}<br>
-   ${p.active?`<button onclick="disablePromo(${p.id})">ОТКЛЮЧИТЬ</button>`:''}
-  </div>`).join('')||'Промокодов пока нет';
+if(!isAdmin)return;
+let {data,error}=await supabase.from('promo_codes')
+.select('id,code,reward,max_uses,used_count,active')
+.order('id',{ascending:false});
+if(error){$('promoAdminList').textContent=error.message;return;}
+$('promoAdminList').innerHTML=data.map(p=>`
+<div class="card">
+<b>${p.code}</b><br>
+Награда: ${p.reward} UC<br>
+Использовано: ${p.used_count}/${p.max_uses}<br>
+Статус: ${p.active?'Активен':'Отключён'}
+${p.active?`<button onclick="disablePromo(${p.id})">ОТКЛЮЧИТЬ</button>`:''}
+</div>`).join('');
 };
+
 window.disablePromo=async id=>{
- if(!admin)return;
- const {error}=await supabase.from('promo_codes').update({active:false}).eq('id',id);
- if(error)return toast('Ошибка: '+error.message);
- toast('Промокод отключён');loadPromos();
+if(!isAdmin)return;
+let {error}=await supabase.from('promo_codes')
+.update({active:false}).eq('id',id);
+if(error)return toast(error.message);
+loadPromos();
 };
+
+renderMissions();
+renderShop();
+renderSkins();
 updateUI();
 </script>
 </body>
