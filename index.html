@@ -2,530 +2,348 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090a0f">
-<title>PROJECT UNKNOWN 5.0 ULTIMATE</title>
+<title>PROJECT UNKNOWN 6.0</title>
 <style>
-:root{--bg:#090a0f;--panel:#151a27;--panel2:#20283a;--red:#ff3154;--gold:#ffc96b;--text:#f4f5fa;--muted:#9299aa;--green:#5de6a1}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#541528 0%,transparent 50%),var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer;touch-action:manipulation}
-header{position:sticky;top:0;z-index:20;background:#090a0fee;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff15;padding:13px 4%;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-size:13px;font-weight:900;letter-spacing:2px}.logo span{color:var(--red)}
-.balance{background:#241722;border:1px solid #ff315455;padding:10px 12px;border-radius:12px;color:var(--gold);font-weight:bold;white-space:nowrap;font-size:13px}
-main{width:min(1100px,94%);margin:auto;padding:20px 0 60px}
-.hero{text-align:center;padding:18px 0 20px}
-.eyebrow{color:var(--red);font-size:10px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(30px,7vw,58px);letter-spacing:2px;margin:13px 0}
-h1 span{color:var(--red);text-shadow:0 0 28px #ff315477}
-.sub{font-size:13px;color:var(--muted);line-height:1.7}
-.core{width:105px;height:105px;margin:18px auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9ba9,#b41135 38%,#260b18 75%);box-shadow:0 0 40px #ff315466,inset -15px -18px 30px #0009;animation:float 4s ease-in-out infinite;border:1px solid #ff9ba966;font-size:42px}
-@keyframes float{50%{transform:translateY(-8px) rotate(8deg)}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
-.stat,.panel,.card{background:linear-gradient(145deg,#1b2030,#11141d);border:1px solid #ffffff13;border-radius:16px;padding:15px;box-shadow:0 10px 30px #0005}
-.stat{text-align:center}.stat b{font-size:22px;color:var(--red)}.stat small{display:block;color:var(--muted);font-size:9px;margin-top:6px}
-.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px 0 25px}
-.nav button,.btn{min-height:45px;border-radius:11px;padding:11px 9px;border:1px solid #ffffff20;background:#171b27;color:white;font-weight:bold;font-size:12px;transition:.18s}
-.nav button.active,.btn.primary{background:linear-gradient(135deg,#ed254b,#8c102e);border-color:#ff667e88;box-shadow:0 5px 22px #ff31542c}
-.btn.secondary{background:#ffffff09}.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn:active,.nav button:active{transform:scale(.97)}
-.btn.wide{width:100%;margin-top:9px}
-.section-title{font-size:11px;letter-spacing:2px;color:#aeb5c5;margin:23px 0 13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{min-width:0}.card h3{font-size:14px;margin:8px 0}.card p,.panel p{font-size:12px;color:var(--muted);line-height:1.65}
-.symbol{font-size:27px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions .btn{flex:1;min-width:100px}
-.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff12}
-.item:last-child{border:0}.item .symbol{min-width:34px}.item-info{flex:1;min-width:0}.item-info b{font-size:12px}.item-info small{display:block;color:var(--muted);margin-top:4px;font-size:10px}
-.notice{padding:12px;border-radius:11px;background:#ff315414;border:1px solid #ff315433;color:#ff9aaa;font-size:11px;line-height:1.6;margin:12px 0}
-.good{color:var(--green)!important}.gold{color:var(--gold)!important}
-.progress{height:8px;border-radius:20px;background:#ffffff12;overflow:hidden;margin:10px 0}.progress div{height:100%;background:linear-gradient(90deg,#ff3154,#ff9c70);border-radius:20px}
-#sceneWrap{height:390px;position:relative;overflow:hidden;border:1px solid #ff315466;border-radius:16px;background:radial-gradient(ellipse at center,#252b43,#090c14 75%);touch-action:pan-y}
-#sceneWrap canvas{display:block;width:100%;height:100%}
-.scene-label{position:absolute;top:10px;left:12px;background:#080a11c9;padding:8px 10px;border:1px solid #ffffff22;border-radius:9px;font-size:10px;pointer-events:none}
-.scene-help{position:absolute;bottom:9px;left:10px;right:10px;text-align:center;color:#c3c9d6;font-size:10px;text-shadow:0 1px 5px black;pointer-events:none}
-.scene-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.scene-controls button{min-height:43px}
-.room-object{border:1px solid #ffffff20;border-radius:10px;padding:9px;background:#ffffff08;font-size:11px}
-.object-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-input{width:100%;padding:13px;background:#090c13;border:1px solid #ffffff25;color:white;border-radius:10px;font-size:15px;margin:8px 0}
-#toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:#252b39;border:1px solid #ff526b77;color:white;border-radius:12px;padding:12px 17px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90%;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-footer{text-align:center;color:#656d7d;font-size:10px;padding:25px}
-@media(min-width:700px){.nav{grid-template-columns:repeat(6,1fr)}.grid{grid-template-columns:repeat(3,1fr)}#sceneWrap{height:510px}}
-@media(max-width:500px){main{width:93%}.grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:12px 3px}.stat b{font-size:19px}.nav{gap:7px}.nav button{font-size:10px;padding:10px 4px;min-height:48px}#sceneWrap{height:340px}}
+body{margin:0;background:#090a0f;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+button{background:#20283a;color:white;border:1px solid #39445b;border-radius:12px;padding:12px;font-weight:bold}
+button:active{background:#ff3154}
+#game{position:fixed;inset:0;z-index:0}
+#hud{position:fixed;inset:0;z-index:2;pointer-events:none}
+.panel{background:#101521ed;border:1px solid #303b50;border-radius:15px;padding:12px}
+#top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px}
+#stats{font-size:13px;line-height:1.7}
+#menu{position:absolute;top:90px;left:10px;width:155px;pointer-events:auto;display:grid;gap:7px}
+#menu button{font-size:12px}
+#controls{position:absolute;bottom:22px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end}
+#joy{width:120px;height:120px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff50;position:relative;pointer-events:auto;touch-action:none}
+#stick{width:48px;height:48px;border-radius:50%;background:#ff3154;position:absolute;left:34px;top:34px}
+#actions{display:flex;gap:10px;align-items:end;pointer-events:auto}
+.action{width:72px;height:72px;border-radius:50%;background:#a51e38e8;border:2px solid #ff7188}
+#hint{position:absolute;bottom:155px;left:50%;transform:translateX(-50%);background:#101521e8;padding:10px 16px;border-radius:12px;font-size:13px;text-align:center;max-width:90%}
+#screen{display:none;position:fixed;z-index:5;inset:0;background:#090a0ff5;padding:18px;overflow:auto}
+#screen h2{color:#ff4965}
+.card{background:#151c2a;border:1px solid #303b50;border-radius:14px;padding:13px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.small{font-size:12px;color:#aab4c8}
+#close{position:sticky;top:0;float:right;background:#a51e38}
+#toast{position:fixed;z-index:10;top:45%;left:50%;transform:translate(-50%,-50%);background:#a51e38;padding:14px 20px;border-radius:12px;display:none;text-align:center}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">PROJECT <span>UNKNOWN 5.0</span></div>
- <div class="balance">◈ <span id="coins">0</span> UC</div>
-</header>
-<main>
-<section class="hero" id="hero">
- <div class="eyebrow">CLASSIFIED NETWORK // ULTIMATE</div>
- <div class="core">✦</div>
- <h1>PROJECT <span>UNKNOWN</span></h1>
- <div class="sub">Твоя база. Твои правила. Твоя история.</div>
-</section>
-<section class="stats">
- <div class="stat"><b id="level">1</b><small>УРОВЕНЬ</small></div>
- <div class="stat"><b id="xp">0</b><small>ОПЫТ XP</small></div>
- <div class="stat"><b id="solved">0</b><small>МИССИИ</small></div>
-</section>
-<nav class="nav" id="nav">
- <button class="active" data-page="home">⌂ Главная</button>
- <button data-page="missions">◎ Миссии</button>
- <button data-page="shop">◈ Магазин</button>
- <button data-page="room">▣ 3D-База</button>
- <button data-page="inventory">▤ Инвентарь</button>
- <button data-page="more">✦ Ещё</button>
-</nav>
-<section id="page"></section>
-</main>
-<footer>PROJECT UNKNOWN 5.0 // YOUR WORLD. YOUR STORY.</footer>
+<div id="game"></div>
+<div id="hud">
+ <div id="top">
+  <div class="panel" id="stats">PROJECT UNKNOWN 6.0<br>Загрузка...</div>
+  <button style="pointer-events:auto" onclick="openScreen('profile')">ПРОФИЛЬ</button>
+ </div>
+ <div id="menu">
+  <button onclick="openScreen('missions')">📍 ЛОКАЦИИ</button>
+  <button onclick="openScreen('shop')">🛒 МАГАЗИН</button>
+  <button onclick="openScreen('skins')">👤 ПЕРСОНАЖ</button>
+  <button onclick="openScreen('inventory')">🎒 ИНВЕНТАРЬ</button>
+  <button onclick="openScreen('base')">🏠 МОЯ БАЗА</button>
+ </div>
+ <div id="hint">Исследуй базу. Подойди к объекту и нажми ВЗАИМОДЕЙСТВИЕ.</div>
+ <div id="controls">
+  <div id="joy"><div id="stick"></div></div>
+  <div id="actions">
+   <button class="action" onclick="interact()">ВЗАИМ.</button>
+   <button class="action" onclick="jump()">ПРЫЖОК</button>
+  </div>
+ </div>
+</div>
+<div id="screen">
+ <button id="close" onclick="closeScreen()">ЗАКРЫТЬ ✕</button>
+ <div id="screenContent"></div>
+</div>
 <div id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
 const $=id=>document.getElementById(id);
-const get=(k,d)=>{try{let v=localStorage.getItem('pu3_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
-const save=(k,v)=>localStorage.setItem('pu3_'+k,JSON.stringify(v));
-
-const products=[
-{id:'lamp',name:'Неоновая лампа',price:150,icon:'💡',type:'lamp',color:0xff3154},
-{id:'pc',name:'Компьютер агента',price:300,icon:'🖥️',type:'pc',color:0x48aaff},
-{id:'desk',name:'Голографический стол',price:500,icon:'🗺️',type:'desk',color:0x48dfff},
-{id:'chair',name:'Кресло агента',price:700,icon:'🪑',type:'chair',color:0x9c65ff},
-{id:'safe',name:'Секретный сейф',price:1000,icon:'🔐',type:'safe',color:0xffc96b},
-{id:'holo',name:'Голограмма',price:1500,icon:'🔮',type:'holo',color:0x50eaff},
-{id:'lab',name:'Лабораторный модуль',price:2500,icon:'🧪',type:'lab',color:0x5de6a1},
-{id:'legend',name:'Легендарный интерьер',price:5000,icon:'👑',type:'throne',color:0xffc96b},
-{id:'bed',name:'Капсула отдыха',price:850,icon:'🛏️',type:'bed',color:0x879dff},
-{id:'server',name:'Серверный блок',price:1200,icon:'🗄️',type:'server',color:0x50eaff},
-{id:'plant',name:'Кибер-растение',price:220,icon:'🪴',type:'plant',color:0x5de6a1},
-{id:'screen',name:'Большой экран',price:950,icon:'📺',type:'screen',color:0x48aaff},
-{id:'speaker',name:'Аудиосистема',price:430,icon:'🔊',type:'speaker',color:0xff7a55},
-{id:'robot',name:'Робот-помощник',price:1800,icon:'🤖',type:'robot',color:0x9cbdff},
-{id:'drone',name:'Дрон наблюдения',price:2100,icon:'🛸',type:'drone',color:0x50eaff},
-{id:'pod',name:'Криокапсула',price:2600,icon:'🧊',type:'pod',color:0x64dfff},
-{id:'rack',name:'Стойка коллекции',price:650,icon:'🏆',type:'rack',color:0xffc96b},
-{id:'table',name:'Круглый стол',price:390,icon:'🟤',type:'table',color:0xffa46b},
-{id:'sofa',name:'Диван',price:1100,icon:'🛋️',type:'sofa',color:0x9c65ff},
-{id:'clock',name:'Голографические часы',price:320,icon:'🕒',type:'clock',color:0x50eaff},
-{id:'crystal',name:'Энергокристалл',price:1400,icon:'💎',type:'crystal',color:0x50eaff},
-{id:'reactor',name:'Мини-реактор',price:3200,icon:'⚛️',type:'reactor',color:0xff3154},
-{id:'cabinet',name:'Архивный шкаф',price:780,icon:'🗃️',type:'cabinet',color:0x879dff},
-{id:'pillar',name:'Световая колонна',price:550,icon:'🗼',type:'pillar',color:0x50eaff},
-{id:'aquarium',name:'Кибер-аквариум',price:1700,icon:'🐠',type:'aquarium',color:0x48aaff},
-{id:'generator',name:'Генератор энергии',price:2300,icon:'🔋',type:'generator',color:0x5de6a1},
-{id:'antenna',name:'Антенна связи',price:900,icon:'📡',type:'antenna',color:0xffc96b},
-{id:'portal',name:'Портал',price:4500,icon:'🌀',type:'portal',color:0x9c65ff},
-{id:'statue',name:'Статуя агента',price:2800,icon:'🗿',type:'statue',color:0xffc96b},
-{id:'console',name:'Командная консоль',price:1900,icon:'🎛️',type:'console',color:0xff3154}
-];
-
+const saveKey='project_unknown_6_save';
+let data;
+try{data=JSON.parse(localStorage.getItem(saveKey))||{};}catch(e){data={};}
+data={coins:data.coins??500,xp:data.xp??0,level:data.level??1,
+skin:data.skin??0,owned:data.owned??[0],completed:data.completed??[],
+items:data.items??[],...data};
 const skins=[
-{id:'default',name:'Стандарт',price:0,bg:0x101827,floor:0x202b3c,glow:0xff3154},
-{id:'neon',name:'Неон',price:500,bg:0x100c27,floor:0x211641,glow:0x9c65ff},
-{id:'ice',name:'Ледяная база',price:800,bg:0x091b2a,floor:0x18364a,glow:0x50dfff},
-{id:'gold',name:'Золотой зал',price:1200,bg:0x21180c,floor:0x40301a,glow:0xffc96b},
-{id:'lava',name:'Лавовая станция',price:1500,bg:0x260d0a,floor:0x40140e,glow:0xff572e},
-{id:'matrix',name:'Матрица',price:1700,bg:0x061b12,floor:0x103222,glow:0x5de6a1},
-{id:'space',name:'Космос',price:2200,bg:0x080c22,floor:0x151d40,glow:0x687dff},
-{id:'toxic',name:'Токсичная зона',price:2500,bg:0x17200a,floor:0x2a3811,glow:0xc0ff48},
-{id:'shadow',name:'Тёмный сектор',price:2800,bg:0x090a10,floor:0x171923,glow:0x9299aa},
-{id:'cyber',name:'Киберпанк',price:3200,bg:0x200b20,floor:0x35152e,glow:0xff4ed8},
-{id:'arctic',name:'Арктика',price:3800,bg:0x122735,floor:0x31536b,glow:0xa4eaff},
-{id:'royal',name:'Королевский',price:5000,bg:0x201025,floor:0x382044,glow:0xffc96b}
+ {name:'Оперативник',price:0,color:0x39465b},
+ {name:'Красный призрак',price:300,color:0x9f203c},
+ {name:'Снежный боец',price:500,color:0xb9c9d9},
+ {name:'Золотой агент',price:1000,color:0xc99b32},
+ {name:'Тёмный эксперимент',price:1500,color:0x251b39},
+ {name:'Неоновый охотник',price:2000,color:0x1d9d91}
 ];
-
 const missions=[
-{id:'case1',name:'Исчезнувший сигнал',desc:'Система получила сообщение. Что нужно проверить в первую очередь?',q:'Что нужно проверить?',a:['Источник сигнала','Цвет экрана','Название базы'],c:0,reward:60},
-{id:'case2',name:'Три терминала',desc:'На терминалах числа 2, 4, 8. Найди продолжение.',q:'Какое число следующее?',a:['10','12','16'],c:2,reward:70},
-{id:'case3',name:'Потерянный документ',desc:'Документ находится в закрытом архиве.',q:'Что нужно найти?',a:['Архивный ключ','Новую мебель','Карту магазина'],c:0,reward:80},
-{id:'case4',name:'Последовательность',desc:'Изучи ряд 1, 1, 2, 3, 5, 8.',q:'Какое число дальше?',a:['11','13','15'],c:1,reward:100},
-{id:'m5',name:'Энергетический узел',desc:'В лаборатории упал уровень энергии.',q:'Что поможет восстановить питание?',a:['Генератор','Кресло','Архив'],c:0,reward:110},
-{id:'m6',name:'Звёздная карта',desc:'Нужно изучить далёкие звёзды.',q:'Какой прибор использовать?',a:['Телескоп','Микроскоп','Компас'],c:0,reward:120},
-{id:'m7',name:'Сбой робота',desc:'Робот-помощник перестал отвечать.',q:'Что проверить сначала?',a:['Диагностику','Цвет стен','Мебель'],c:0,reward:130},
-{id:'m8',name:'Зашифрованная запись',desc:'В записи спрятана подсказка.',q:'Что поможет прочитать её?',a:['Дешифратор','Диван','Лампа'],c:0,reward:140},
-{id:'m9',name:'Сектор X',desc:'На карте появился неизвестный сектор.',q:'Что нужно сделать?',a:['Изучить данные','Удалить карту','Закрыть игру'],c:0,reward:150},
-{id:'m10',name:'Кристалл энергии',desc:'Найден неизвестный кристалл.',q:'Где его исследовать?',a:['В лаборатории','В архиве','В магазине'],c:0,reward:160},
-{id:'m11',name:'Связь потеряна',desc:'Штаб потерял связь с базой.',q:'Какой объект поможет?',a:['Антенна','Кресло','Сейф'],c:0,reward:170},
-{id:'m12',name:'Финальный протокол',desc:'Все системы готовы к последней проверке.',q:'Что подтверждает готовность?',a:['Проверка систем','Смена обоев','Закрытие архива'],c:0,reward:250}
+ {id:'lab',name:'Заброшенная лаборатория',desc:'Найди исследовательский терминал и активируй его.',reward:150},
+ {id:'power',name:'Энергостанция',desc:'Найди генератор и запусти его.',reward:200},
+ {id:'server',name:'Серверная',desc:'Найди главный сервер и восстанови систему.',reward:250},
+ {id:'bunker',name:'Подземный сектор',desc:'Исследуй помещение и найди секретный контейнер.',reward:300}
 ];
+const products=[
+ {name:'Декоративный ящик',price:100},
+ {name:'Неоновая лампа',price:150},
+ {name:'Военный терминал',price:250},
+ {name:'Большой контейнер',price:300},
+ {name:'Настенный экран',price:350},
+ {name:'Элитный стол',price:400}
+];
+let scene,camera,renderer,player,body,head,legs=[];
+let objects=[],nearObject=null,moveX=0,moveY=0;
+let currentLocation='base',activeMission=null,clock=new THREE.Clock();
+let yaw=0,jumpY=0,jumpV=0;
+let cameraTouch=null,lastTouchX=0;
 
-let data={
-coins:get('coins',250),xp:get('xp',0),solved:get('solved',0),
-owned:get('owned',[]),equipped:get('equipped',[]),
-completed:get('completed',[]),archive:get('archive',[]),
-cards:get('cards',[]),daily:get('daily',''),hidden:get('hidden',false),
-placements:get('placements',[]),skin:get('skin','default'),
-ownedSkins:get('ownedSkins',['default']),achievements:get('achievements',[])
-};
-if(!Array.isArray(data.placements))data.placements=[];
-if(!Array.isArray(data.ownedSkins))data.ownedSkins=['default'];
-// Совместимость со старой версией: установленные предметы получают позиции.
-data.equipped.forEach((id,i)=>{
- if(!data.placements.some(p=>p.id===id)){
- data.placements.push({id,uid:id+'_'+i,x:(i%4-1.5)*1.7,z:(Math.floor(i/4)-1)*1.5,rot:0});
+function persist(){
+ localStorage.setItem(saveKey,JSON.stringify(data));
+ updateStats();
+}
+function toast(s){
+ $('toast').textContent=s;$('toast').style.display='block';
+ setTimeout(()=>$('toast').style.display='none',1800);
+}
+function updateStats(){
+ $('stats').innerHTML=`<b>PROJECT UNKNOWN 6.0</b><br>⭐ Уровень: ${data.level}<br>🪙 UC: ${data.coins}<br>⚡ XP: ${data.xp}`;
+}
+function mat(color,roughness=.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+function box(x,y,z,w,h,d,color){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
+ o.position.set(x,y,z);scene.add(o);return o;
+}
+function label(text,x,y,z){
+ const c=document.createElement('canvas');c.width=512;c.height=128;
+ const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.font='bold 44px Arial';
+ ctx.textAlign='center';ctx.fillText(text,256,75);
+ const t=new THREE.CanvasTexture(c);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:t,transparent:true}));
+ m.position.set(x,y,z);scene.add(m);
+}
+function makePlayer(){
+ player=new THREE.Group();scene.add(player);
+ body=new THREE.Mesh(new THREE.BoxGeometry(.65,1,.38),mat(skins[data.skin].color));
+ body.position.y=1.25;player.add(body);
+ head=new THREE.Mesh(new THREE.SphereGeometry(.27,16,12),mat(0xc59b7b));
+ head.position.y=2.05;player.add(head);
+ const helmet=new THREE.Mesh(new THREE.SphereGeometry(.29,16,8,0,Math.PI*2,0,Math.PI/2),mat(0x202632));
+ helmet.position.y=2.14;player.add(helmet);
+ legs=[];
+ for(let x of [-.2,.2]){
+  let l=new THREE.Mesh(new THREE.BoxGeometry(.22,.75,.25),mat(0x242c3b));
+  l.position.set(x,.48,0);player.add(l);legs.push(l);
  }
-});
-
-let toastTimer,scene=null,renderer=null,camera=null,world=null,raycaster=null,pointer=null,objects=[],selected=null,dragging=false,dragOffset=null,floor=null;
-let currentPage='home';
-
-function persist(){Object.keys(data).forEach(k=>save(k,data[k]))}
-function level(){return Math.floor(data.xp/100)+1}
-function update(){
- $('coins').textContent=data.coins.toLocaleString('ru-RU');
- $('xp').textContent=data.xp;$('level').textContent=level();$('solved').textContent=data.solved;
- persist();
 }
-function toast(s){let t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
-function addCoins(n){data.coins+=n;update()}
-function addXP(n){let old=level();data.xp+=n;update();if(level()>old)toast('Новый уровень: '+level()+'!')}
-function complete(id,title,reward){
- if(data.completed.includes(id)){toast('Миссия уже выполнена');return false}
- data.completed.push(id);data.solved++;data.archive.push(title);
- addCoins(reward);addXP(50);checkAchievements();update();
- toast('Миссия выполнена! +'+reward+' UC и +50 XP');return true;
+function setSkin(){
+ body.material.color.setHex(skins[data.skin].color);
 }
-function go(page){
- currentPage=page;
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page==='home')home();if(page==='missions')showMissions();if(page==='shop')shop();
- if(page==='room')room();if(page==='inventory')inventory();if(page==='more')more();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
-function home(){
- $('page').innerHTML=`
- <div class="section-title">/// ЦЕНТР УПРАВЛЕНИЯ</div>
- <div class="grid">
- <div class="card"><div class="symbol">◎</div><h3>Миссии</h3><p>12 заданий с наградами и опытом.</p><button class="btn wide" onclick="go('missions')">Открыть</button></div>
- <div class="card"><div class="symbol">◈</div><h3>Магазин</h3><p>30 предметов для твоей базы.</p><button class="btn wide" onclick="go('shop')">Открыть</button></div>
- <div class="card"><div class="symbol">▣</div><h3>3D-база</h3><p>Построй собственную комнату.</p><button class="btn wide" onclick="go('room')">Войти</button></div>
- <div class="card"><div class="symbol">🎨</div><h3>Скины</h3><p>12 стилей оформления базы.</p><button class="btn wide" onclick="skinsPage()">Выбрать</button></div>
- <div class="card"><div class="symbol">🎁</div><h3>Ежедневная награда</h3><p>Забирай бесплатные UC и XP.</p><button class="btn wide" onclick="dailyReward()">Получить</button></div>
- <div class="card"><div class="symbol">🏆</div><h3>Достижения</h3><p>Открывай награды за прогресс.</p><button class="btn wide" onclick="achievementsPage()">Открыть</button></div>
- </div>
- <div class="panel"><div class="eyebrow">DAILY TRANSMISSION</div><h2>Сообщение системы</h2><p>Агент, исследуй новые сектора, выполняй миссии и развивай собственную базу. Твой прогресс сохраняется на этом устройстве.</p></div>
- <div class="panel"><h2>Прогресс уровня ${level()}</h2><p>${data.xp%100} / 100 XP до следующего уровня</p><div class="progress"><div style="width:${data.xp%100}%"></div></div></div>`;
-}
-function dailyReward(){
- let today=new Date().toLocaleDateString('en-CA');
- if(data.daily===today){toast('Сегодня награда уже получена');return}
- data.daily=today;addCoins(100);addXP(15);toast('Получено +100 UC и +15 XP');
-}
-function showMissions(){
- $('page').innerHTML=`<div class="section-title">/// ЦЕНТР МИССИЙ — 12 ОПЕРАЦИЙ</div>
- <div class="notice">Выполняй задания, чтобы получать UC и XP. У каждой миссии есть собственная 3D-сцена.</div>
- <div class="grid">${missions.map((m,i)=>`<div class="card">
- <div class="symbol">${data.completed.includes(m.id)?'✅':'📁'}</div>
- <h3>${i+1}. ${m.name}</h3><p>${m.desc}</p>
- <p class="gold">Награда: ${m.reward} UC</p>
- <button class="btn wide ${data.completed.includes(m.id)?'secondary':'primary'}" onclick="playMission(${i})">${data.completed.includes(m.id)?'Просмотр':'Начать миссию'}</button>
- </div>`).join('')}</div><div id="missionArea"></div>`;
-}
-function playMission(i){
- let m=missions[i];
- $('missionArea').innerHTML=`<div class="panel">
- <div class="eyebrow">MISSION // ${String(i+1).padStart(3,'0')}</div>
- <h2>${m.name}</h2><p>${m.desc}</p>
- <div id="missionScene" style="height:170px;border-radius:12px;overflow:hidden;background:radial-gradient(#27344c,#080c14);display:grid;place-items:center;font-size:70px">◈</div>
- <h3>${m.q}</h3>
- ${m.a.map((a,j)=>`<button class="btn secondary wide" onclick="answerMission(${i},${j})">${a}</button>`).join('')}
- <p id="missionMsg"></p></div>`;
- createMissionScene();
- $('missionArea').scrollIntoView({behavior:'smooth',block:'center'});
-}
-function createMissionScene(){
- let el=$('missionScene');if(!el||!window.THREE)return;
- let w=el.clientWidth,h=170,s=new THREE.Scene();s.background=new THREE.Color(0x101a2b);
- let c=new THREE.PerspectiveCamera(40,w/h,.1,100);c.position.set(3,2.4,5);c.lookAt(0,.6,0);
- let r=new THREE.WebGLRenderer({antialias:true});r.setSize(w,h);r.setPixelRatio(Math.min(devicePixelRatio,1.5));el.innerHTML='';el.appendChild(r.domElement);
- s.add(new THREE.HemisphereLight(0xffffff,0x334466,2));
- let l=new THREE.PointLight(0xff3154,25);l.position.set(2,3,2);s.add(l);
- let g=new THREE.Group();s.add(g);
- let box=new THREE.Mesh(new THREE.BoxGeometry(1.2,.8,.7),new THREE.MeshStandardMaterial({color:0x253b58,metalness:.7,roughness:.3}));
- box.position.y=.5;g.add(box);
- let orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.4,1),new THREE.MeshStandardMaterial({color:0x48dfff,emissive:0x145577,metalness:.5,roughness:.2}));
- orb.position.y=1.3;g.add(orb);
- let floorM=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.MeshStandardMaterial({color:0x111b2b,roughness:.8}));floorM.rotation.x=-Math.PI/2;floorM.position.y=-.1;s.add(floorM);
- let t=0;function anim(){if(!el.isConnected){r.dispose();return}requestAnimationFrame(anim);t+=.01;g.rotation.y=t;orb.position.y=1.3+Math.sin(t*2)*.12;r.render(s,c)}anim();
-}
-function answerMission(i,j){
- let m=missions[i],msg=$('missionMsg');
- if(data.completed.includes(m.id)){msg.textContent='Эта миссия уже закрыта';return}
- if(j===m.c){complete(m.id,m.name,m.reward);msg.textContent='Верно! Миссия выполнена.';msg.className='good';showMissions()}
- else msg.textContent='Ответ неверный. Попробуй ещё раз.';
-}
-function shop(){
- $('page').innerHTML=`<div class="section-title">/// BLACK MARKET — 30 ПРЕДМЕТОВ</div>
- <div class="notice">Все покупки используют только игровые UC. Предметы после покупки появятся в инвентаре.</div>
- <div class="grid">${products.map(p=>{
- let owned=data.owned.includes(p.id);
- return `<div class="card"><div class="symbol">${p.icon}</div><h3>${p.name}</h3><p>3D-объект для базы агента.</p>
- <p class="gold"><b>◈ ${p.price.toLocaleString('ru-RU')} UC</b></p>
- <button class="btn wide ${owned?'secondary':'primary'}" ${owned?'disabled':''} onclick="buy('${p.id}')">${owned?'Уже куплено':'Купить'}</button></div>`;
- }).join('')}</div>`;
-}
-function buy(id){
- let p=products.find(x=>x.id===id);if(!p||data.owned.includes(id))return;
- if(data.coins<p.price){toast('Недостаточно UC! Выполняй миссии.');return}
- data.coins-=p.price;data.owned.push(id);update();toast('Куплено: '+p.name);shop();
-}
-function inventory(){
- $('page').innerHTML=`<div class="section-title">/// ИНВЕНТАРЬ АГЕНТА</div>
- <div class="panel"><h2>Твои предметы (${data.owned.length})</h2>
- ${data.owned.length?data.owned.map(id=>{
- let p=products.find(x=>x.id===id);if(!p)return '';
- let on=data.placements.some(x=>x.id===id);
- return `<div class="item"><div class="symbol">${p.icon}</div><div class="item-info"><b>${p.name}</b><small>${on?'Установлен в 3D-базе':'Готов к установке'}</small></div><button class="btn ${on?'secondary':'primary'}" onclick="${on?`removePlacement('${id}')`:`placeItem('${id}')`}">${on?'Снять':'Установить'}</button></div>`;
- }).join(''):'<p>Инвентарь пуст. Загляни в магазин.</p>'}
- </div><button class="btn wide" onclick="go('shop')">Открыть магазин</button>`;
-}
-function placeItem(id){
- if(!data.owned.includes(id)||data.placements.some(x=>x.id===id))return;
- let n=data.placements.length;
- data.placements.push({id,uid:id+'_'+Date.now(),x:(n%4-1.5)*1.5,z:(Math.floor(n/4)-1)*1.4,rot:0});
- data.equipped=[...new Set([...data.equipped,id])];persist();toast('Предмет установлен в комнате');go('room');
-}
-function removePlacement(id){
- data.placements=data.placements.filter(x=>x.id!==id);
- data.equipped=data.equipped.filter(x=>x!==id);persist();toast('Предмет возвращён в инвентарь');inventory();
-}
-function rotatePlacement(uid){
- let p=data.placements.find(x=>x.uid===uid);if(!p)return;p.rot=(p.rot||0)+Math.PI/4;persist();room();
-}
-function room(){
- $('page').innerHTML=`<div class="section-title">/// 3D-БАЗА АГЕНТА</div>
- <div class="notice">Перетаскивай предметы пальцем или мышью, чтобы менять их расположение. Нажми на объект, чтобы выбрать его.</div>
- <div id="sceneWrap"><div class="scene-label">3D BASE // ${data.placements.length} ОБЪЕКТОВ</div><div class="scene-help">Проведи пальцем по пустому месту для поворота камеры. Перетаскивай выбранный предмет.</div></div>
- <div class="scene-controls">
- <button class="btn secondary" onclick="rotateSelected(-1)">↶ Повернуть</button>
- <button class="btn secondary" onclick="rotateSelected(1)">Повернуть ↷</button>
- <button class="btn secondary" onclick="resetCamera()">Камера ⟳</button>
- </div>
- <div class="panel"><h2>Установленные предметы</h2>
- ${data.placements.length?data.placements.map(p=>{
- let x=products.find(z=>z.id===p.id);if(!x)return '';
- return `<div class="item"><div class="symbol">${x.icon}</div><div class="item-info"><b>${x.name}</b><small>Позиция: ${p.x.toFixed(1)}, ${p.z.toFixed(1)}</small></div><button class="btn secondary" onclick="rotatePlacement('${p.uid}')">↻</button><button class="btn secondary" onclick="removePlacement('${p.id}')">Снять</button></div>`;
- }).join(''):'<p>Комната пока пустая. Установи предметы из инвентаря.</p>'}
- <button class="btn wide" onclick="go('inventory')">Выбрать предметы</button></div>
- <div class="panel"><h2>Оформление базы</h2><p>Текущий стиль: ${skins.find(s=>s.id===data.skin)?.name||'Стандарт'}</p><button class="btn wide" onclick="skinsPage()">Выбрать скин</button></div>`;
- init3D();
-}
-function init3D(){
- let wrap=$('sceneWrap');if(!wrap)return;
- if(!window.THREE){wrap.innerHTML='<div style="padding:35px;text-align:center">Не удалось загрузить 3D-движок. Проверь интернет и обнови страницу.</div>';return}
- if(renderer){renderer.dispose();renderer=null}
- const T=THREE,skin=skins.find(s=>s.id===data.skin)||skins[0];
- scene=new T.Scene();scene.background=new T.Color(skin.bg);scene.fog=new T.Fog(skin.bg,13,30);
- camera=new T.PerspectiveCamera(48,wrap.clientWidth/wrap.clientHeight,.1,100);
- camera.position.set(8,7,9);camera.lookAt(0,0,0);
- renderer=new T.WebGLRenderer({antialias:true,alpha:false});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
- renderer.setSize(wrap.clientWidth,wrap.clientHeight);renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=T.PCFSoftShadowMap;wrap.appendChild(renderer.domElement);
- scene.add(new T.HemisphereLight(0xbdd7ff,0x263047,2));
- let light=new T.DirectionalLight(0xffffff,2.3);light.position.set(4,8,5);light.castShadow=true;scene.add(light);
- let glow=new T.PointLight(skin.glow,35,15);glow.position.set(0,3,0);scene.add(glow);
- let floorMat=new T.MeshStandardMaterial({color:skin.floor,metalness:.35,roughness:.65});
- floor=new T.Mesh(new T.PlaneGeometry(14,12),floorMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
- let grid=new T.GridHelper(14,28,skin.glow,0x354052);grid.position.y=.015;scene.add(grid);
- // Стены и световые линии
- function wall(x,y,z,sx,sy,sz){let m=new T.Mesh(new T.BoxGeometry(sx,sy,sz),new T.MeshStandardMaterial({color:0x171d2b,metalness:.4,roughness:.7}));m.position.set(x,y,z);m.receiveShadow=true;scene.add(m)}
- wall(0,2,-5.8,14,4,.2);wall(-6.9,2,0,.2,4,11.5);wall(6.9,2,0,.2,4,11.5);
- let stripMat=new T.MeshBasicMaterial({color:skin.glow});
- for(let x=-5;x<=5;x+=2.5){let strip=new T.Mesh(new T.BoxGeometry(.035,.035,10),stripMat);strip.position.set(x,.04,0);scene.add(strip)}
- world=new T.Group();scene.add(world);objects=[];
- data.placements.forEach(p=>{let group=makeObject(p);world.add(group);objects.push(group)});
- raycaster=new T.Raycaster();pointer=new T.Vector2();
- let down=null;
- renderer.domElement.addEventListener('pointerdown',e=>{
- down={x:e.clientX,y:e.clientY};dragging=false;
- });
- renderer.domElement.addEventListener('pointermove',e=>{
- if(!down||!selected)return;
- if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)dragging=true;
- if(dragging){
- let rect=renderer.domElement.getBoundingClientRect();
- pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
- pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
- raycaster.setFromCamera(pointer,camera);
- let hit=raycaster.intersectObject(floor);
- if(hit.length){selected.position.x=Math.max(-5.7,Math.min(5.7,hit[0].point.x));selected.position.z=Math.max(-4.7,Math.min(4.7,hit[0].point.z));}
+function clearWorld(){
+ for(const o of [...scene.children]){
+  if(o.userData.world)scene.remove(o);
  }
- });
- renderer.domElement.addEventListener('pointerup',e=>{
- if(down&&!dragging){
- let rect=renderer.domElement.getBoundingClientRect();
- pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
- pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
- raycaster.setFromCamera(pointer,camera);
- let hits=raycaster.intersectObjects(world.children,true);
- let found=hits.find(h=>h.object.userData.parentGroup);
- if(found){selectObject(found.object.userData.parentGroup)}
- else if(selected){selected=null;toast('Выбор снят')}
- }else if(dragging&&selected){
- let p=data.placements.find(x=>x.uid===selected.userData.uid);
- if(p){p.x=selected.position.x;p.z=selected.position.z;persist()}
+ objects=[];
+}
+function addInteractable(name,x,z,color,missionId){
+ const g=new THREE.Group();g.position.set(x,0,z);g.userData.world=true;
+ const base=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.3,.8),mat(color));
+ base.position.y=.65;g.add(base);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(1.25,.12,.85),mat(0x242b3a));
+ top.position.y=1.35;g.add(top);
+ const glow=new THREE.Mesh(new THREE.BoxGeometry(.45,.22,.04),new THREE.MeshBasicMaterial({color:0xff3154}));
+ glow.position.set(0,1.05,.43);g.add(glow);
+ scene.add(g);objects.push({group:g,name,missionId,done:false});
+ label(name,x,2.1,z);
+}
+function buildWorld(){
+ clearWorld();
+ scene.background=new THREE.Color(0x090d17);
+ scene.fog=new THREE.Fog(0x090d17,18,65);
+ box(0,-.25,0,38,.5,38,0x222b39);
+ for(let x=-18;x<=18;x+=6){
+  box(x,3,-18,.15,6,.15,0x39465a);
+  box(x,3,18,.15,6,.15,0x39465a);
  }
- down=null;dragging=false;
- });
- // Поворот камеры жестом по пустому месту
- let cameraDrag=null;
- renderer.domElement.addEventListener('pointerdown',e=>{cameraDrag={x:e.clientX,y:e.clientY};});
- renderer.domElement.addEventListener('pointermove',e=>{
- if(!cameraDrag||dragging)return;
- let dx=e.clientX-cameraDrag.x;cameraDrag.x=e.clientX;
- if(!selected){camera.position.applyAxisAngle(new T.Vector3(0,1,0),-dx*.006);camera.lookAt(0,0,0)}
- });
- renderer.domElement.addEventListener('pointerup',()=>cameraDrag=null);
- const resize=()=>{if(!renderer||!wrap.isConnected)return;camera.aspect=wrap.clientWidth/wrap.clientHeight;camera.updateProjectionMatrix();renderer.setSize(wrap.clientWidth,wrap.clientHeight)};
- window.addEventListener('resize',resize);
- let active=true;
- function animate(){if(!active||!wrap.isConnected){active=false;return}requestAnimationFrame(animate);world.children.forEach(g=>{if(g.userData.type==='holo')g.rotation.y+=.008});renderer.render(scene,camera)}
+ box(0,3,-18,38,.2,.2,0x39465a);
+ box(0,3,18,38,.2,.2,0x39465a);
+ for(let i=-15;i<=15;i+=5){
+  box(i,5,-17,2,.12,.5,0xff3154);
+ }
+ box(-7,1.5,-6,5,3,1,0x303b50);
+ box(7,1.5,-6,5,3,1,0x303b50);
+ box(-7,1.5,7,5,3,1,0x303b50);
+ box(7,1.5,7,5,3,1,0x303b50);
+ if(currentLocation==='base'){
+  addInteractable('Терминал миссий',0,-5,0x263f58,'missions');
+  addInteractable('Мастерская',-8,1,0x46536a,'shop');
+  addInteractable('Система базы',8,1,0x334b50,'base');
+  addInteractable('Секретный контейнер',0,9,0x6d4d24,'secret');
+ }else{
+  let m=missions.find(x=>x.id===currentLocation);
+  addInteractable('ЦЕЛЬ МИССИИ',0,-4,0x3b526a,currentLocation);
+  addInteractable('Дополнительный объект',5,4,0x47505f,currentLocation);
+  label(m?m.name:'Локация',0,4,-10);
+ }
+ player.position.set(0,0,5);
+}
+function init(){
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,100);
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+ renderer.shadowMap.enabled=true;
+ $('game').appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xaabbdc,0x202030,2));
+ const light=new THREE.DirectionalLight(0xffffff,2);
+ light.position.set(5,12,7);scene.add(light);
+ makePlayer();buildWorld();updateStats();
  animate();
 }
-function makeObject(p){
- const T=THREE,def=products.find(x=>x.id===p.id),type=def?.type||'box',color=def?.color||0x48aaff;
- let group=new T.Group();group.position.set(p.x||0,0,p.z||0);group.rotation.y=p.rot||0;
- group.userData.uid=p.uid;group.userData.id=p.id;group.userData.type=type;
- const mat=new T.MeshStandardMaterial({color,metalness:.55,roughness:.35,emissive:color,emissiveIntensity:.12});
- const dark=new T.MeshStandardMaterial({color:0x151b29,metalness:.7,roughness:.3});
- const glass=new T.MeshStandardMaterial({color:color,metalness:.2,roughness:.15,transparent:true,opacity:.55,emissive:color,emissiveIntensity:.3});
- function box(x,y,z,sx,sy,sz,m=mat){let o=new T.Mesh(new T.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;group.add(o);o.userData.parentGroup=group;return o}
- function cyl(x,y,z,r1,r2,h,m=mat){let o=new T.Mesh(new T.CylinderGeometry(r1,r2,h,16),m);o.position.set(x,y,z);o.castShadow=true;group.add(o);o.userData.parentGroup=group;return o}
- function sphere(x,y,z,r,m=mat){let o=new T.Mesh(new T.SphereGeometry(r,18,12),m);o.position.set(x,y,z);o.castShadow=true;group.add(o);o.userData.parentGroup=group;return o}
- switch(type){
- case'lamp':cyl(0,.08,0,.22,.25,.16,dark);cyl(0,.65,0,.07,.07,1,dark);sphere(0,1.25,0,.3,glass);break;
- case'pc':box(0,.48,0,.9,.8,.18,dark);box(0,.5,.105,.78,.65,.025,glass);box(0,.06,.35,.45,.12,.35,dark);break;
- case'desk':box(0,.65,0,1.8,.14,.9,mat);for(let x of [-.7,.7])for(let z of [-.3,.3])box(x,.32,z,.09,.6,.09,dark);break;
- case'chair':cyl(0,.25,0,.32,.32,.12,dark);cyl(0,.55,0,.07,.07,.5,dark);box(0,.95,-.18,.65,.8,.16,mat);box(0,.55,.15,.65,.12,.55,mat);break;
- case'safe':box(0,.55,0,.85,1,.75,dark);box(0,.55,.39,.65,.75,.05,mat);cyl(.22,.55,.45,.09,.09,.08,glass);break;
- case'holo':cyl(0,.12,0,.48,.48,.22,dark);cyl(0,.55,0,.035,.035,.7,glass);sphere(0,1.1,0,.4,glass);break;
- case'lab':box(0,.55,0,1.3,1.1,.8,dark);box(0,.6,.42,.85,.75,.04,glass);cyl(-.4,1.3,0,.15,.15,.35,glass);break;
- case'throne':box(0,.55,0,1.1,.2,.9,mat);box(0,1.1,-.35,1.1,1.2,.18,mat);for(let x of [-.4,.4])box(x,.75,.25,.12,.55,.12,mat);break;
- case'bed':box(0,.3,0,1.6,.3,2,mat);box(0,.53,-.65,1.5,.2,.55,glass);break;
- case'server':for(let y=.25;y<1.8;y+=.42){box(0,y,0,.9,.36,.7,dark);box(0,y,.36,.65,.06,.02,glass)}break;
- case'plant':cyl(0,.2,0,.35,.25,.4,dark);for(let i=0;i<5;i++){let a=i*Math.PI*2/5;let leaf=sphere(Math.cos(a)*.25,.8,Math.sin(a)*.25,.23,mat);leaf.scale.set(.55,1.5,.5)}cyl(0,.65,0,.06,.08,.7,mat);break;
- case'screen':box(0,.8,0,1.5,.95,.12,dark);box(0,.82,.07,1.35,.78,.025,glass);box(0,.2,0,.12,.35,.12,dark);break;
- case'speaker':box(0,.5,0,.6,1,.55,dark);for(let y of [.25,.72])cyl(0,y,.29,.18,.18,.04,mat);break;
- case'robot':sphere(0,1.05,0,.36,mat);box(0,.48,0,.55,.65,.4,dark);for(let x of [-.4,.4])box(x,.45,0,.12,.55,.12,mat);sphere(0,1.12,.3,.08,glass);break;
- case'drone':box(0,.3,0,.55,.2,.45,dark);for(let x of [-.65,.65])for(let z of [-.5,.5]){let a=cyl(x,.35,z,.19,.19,.05,glass);a.rotation.x=Math.PI/2}break;
- case'pod':box(0,.65,0,.9,1.3,.8,dark);box(0,.7,.42,.7,1.05,.04,glass);break;
- case'rack':for(let y of [.3,.8,1.3])box(0,y,0,1.2,.08,.35,mat);for(let x of [-.55,.55])box(x,.7,0,.08,1.5,.35,dark);break;
- case'table':cyl(0,.65,0,.75,.75,.14,mat);cyl(0,.3,0,.12,.18,.6,dark);break;
- case'sofa':box(0,.35,0,1.6,.35,.8,mat);box(0,.75,-.32,1.6,.6,.18,mat);for(let x of [-.75,.75])box(x,.55,0,.18,.45,.8,mat);break;
- case'clock':cyl(0,1,0,.55,.55,.12,dark);cyl(0,1,.08,.42,.42,.025,glass);break;
- case'crystal':{let o=new T.Mesh(new T.OctahedronGeometry(.65),glass);o.position.y=1;group.add(o);o.userData.parentGroup=group;break}
- case'reactor':cyl(0,.7,0,.55,.55,1.3,dark);cyl(0,.7,0,.35,.35,1.15,glass);break;
- case'cabinet':box(0,.8,0,.9,1.6,.6,dark);for(let y of [.4,1.1])box(0,y,.32,.75,.04,.03,mat);break;
- case'pillar':cyl(0,1,0,.25,.25,2,dark);cyl(0,1,0,.16,.16,1.8,glass);break;
- case'aquarium':box(0,.7,0,1.3,1.2,.65,dark);box(0,.72,.34,1.15,.95,.03,glass);sphere(.2,.65,.38,.1,mat);break;
- case'generator':box(0,.65,0,1,.9,.8,dark);cyl(0,.7,.43,.25,.25,.06,glass);break;
- case'antenna':box(0,.2,0,.55,.35,.55,dark);cyl(0,.9,0,.05,.05,1.2,mat);for(let y of [.8,1.1,1.4]){let a=new T.Mesh(new T.TorusGeometry(.35,.035,8,24),glass);a.position.y=y;group.add(a);a.userData.parentGroup=group}break;
- case'portal':{let ring=new T.Mesh(new T.TorusGeometry(.65,.12,12,40),glass);ring.position.y=1;group.add(ring);ring.userData.parentGroup=group;break}
- case'statue':cyl(0,.15,0,.5,.5,.3,dark);sphere(0,.95,0,.48,mat);cyl(0,.5,0,.3,.3,.55,mat);break;
- case'console':box(0,.45,0,1.4,.7,.8,dark);box(0,.83,.05,1.1,.08,.5,glass);break;
- default:box(0,.5,0,.8,1,.8,mat);
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ if(moveX||moveY){
+  const forward=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));
+  const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+  const dir=forward.multiplyScalar(-moveY).add(right.multiplyScalar(moveX));
+  if(dir.length()>0)dir.normalize();
+  player.position.addScaledVector(dir,dt*5);
+  if(dir.length()>.1)player.rotation.y=Math.atan2(dir.x,dir.z);
+  legs.forEach((l,i)=>l.rotation.x=Math.sin(performance.now()*.012+i*Math.PI)*.45);
+ }else legs.forEach(l=>l.rotation.x=0);
+ if(jumpY>0||jumpV>0){
+  jumpY+=jumpV*dt;jumpV-=14*dt;
+  if(jumpY<0){jumpY=0;jumpV=0;}
  }
- group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.userData.parentGroup=group}});
- return group;
+ player.position.y=jumpY;
+ const behind=new THREE.Vector3(Math.sin(yaw)*7,4.1,Math.cos(yaw)*7);
+ const target=player.position.clone().add(new THREE.Vector3(0,1,0));
+ camera.position.copy(target).add(behind);
+ camera.lookAt(target);
+ let nearest=null,dist=4;
+ for(const o of objects){
+  const d=player.position.distanceTo(o.group.position);
+  if(d<dist){dist=d;nearest=o;}
+ }
+ nearObject=nearest;
+ $('hint').textContent=nearest?'Нажми ВЗАИМОДЕЙСТВИЕ: '+nearest.name:'Исследуй помещение и ищи объекты';
+ renderer.render(scene,camera);
 }
-function selectObject(g){selected=g;toast('Выбран предмет: '+(products.find(p=>p.id===g.userData.id)?.name||'объект'))}
-function rotateSelected(dir){
- if(!selected){toast('Сначала выбери предмет в 3D-комнате');return}
- selected.rotation.y+=dir*Math.PI/4;
- let p=data.placements.find(x=>x.uid===selected.userData.uid);if(p){p.rot=selected.rotation.y;persist()}
+function jump(){if(jumpY===0)jumpV=6;}
+window.jump=jump;
+window.interact=()=>{
+ if(!nearObject){toast('Подойди ближе к объекту');return;}
+ const o=nearObject;
+ if(o.missionId==='missions'){openScreen('missions');return;}
+ if(o.missionId==='shop'){openScreen('shop');return;}
+ if(o.missionId==='base'){openScreen('base');return;}
+ if(o.missionId==='secret'){
+  if(!data.items.includes('Секретная находка')){
+   data.items.push('Секретная находка');data.coins+=100;data.xp+=50;
+   persist();toast('Найден секретный предмет! +100 UC');
+  }else toast('Здесь уже пусто');
+  return;
+ }
+ if(o.missionId===currentLocation){
+  completeMission(currentLocation);
+ }else toast('Осмотри объект');
+};
+function completeMission(id){
+ if(data.completed.includes(id)){toast('Миссия уже выполнена');return;}
+ const m=missions.find(x=>x.id===id);if(!m)return;
+ data.completed.push(id);data.coins+=m.reward;data.xp+=100;
+ data.level=1+Math.floor(data.xp/500);
+ persist();toast('МИССИЯ ВЫПОЛНЕНА! +'+m.reward+' UC');
+ activeMission=null;
 }
-function resetCamera(){if(!camera)return;camera.position.set(8,7,9);camera.lookAt(0,0,0);selected=null}
-function skinsPage(){
- $('page').innerHTML=`<div class="section-title">/// КОЛЛЕКЦИЯ ОФОРМЛЕНИЙ — 12 СКИНОВ</div>
- <div class="grid">${skins.map(s=>{
- let owned=data.ownedSkins.includes(s.id),active=data.skin===s.id;
- return `<div class="card"><div style="height:65px;border-radius:10px;background:linear-gradient(135deg,#${s.bg.toString(16).padStart(6,'0')},#${s.floor.toString(16).padStart(6,'0')});border:2px solid #${s.glow.toString(16).padStart(6,'0')}"></div>
- <h3>${s.name}</h3><p class="gold">${s.price===0?'Бесплатно':s.price+' UC'}</p>
- <button class="btn wide ${active?'secondary':'primary'}" ${active?'disabled':''} onclick="${owned?`applySkin('${s.id}')`:`buySkin('${s.id}')`}">${active?'Активен':owned?'Применить':'Открыть'}</button></div>`;
- }).join('')}</div>`;
+function openScreen(which){
+ const c=$('screenContent');$('screen').style.display='block';
+ if(which==='missions'){
+  c.innerHTML='<h2>ЛОКАЦИИ И МИССИИ</h2><p class="small">Выбирай локацию, исследуй её и выполни задание самостоятельно.</p>'+
+  missions.map(m=>`<div class="card"><b>${m.name}</b><p class="small">${m.desc}</p><p>Награда: ${m.reward} UC</p><button onclick="enterLocation('${m.id}')">${data.completed.includes(m.id)?'ВЫПОЛНЕНО':'ОТПРАВИТЬСЯ'}</button></div>`).join('');
+ }
+ if(which==='shop'){
+  c.innerHTML='<h2>МАГАЗИН БАЗЫ</h2><p>Твои UC: '+data.coins+'</p><div class="grid">'+products.map((p,i)=>`<div class="card"><b>${p.name}</b><p>${p.price} UC</p><button onclick="buyItem(${i})">КУПИТЬ</button></div>`).join('')+'</div>';
+ }
+ if(which==='skins'){
+  c.innerHTML='<h2>СКИНЫ ПЕРСОНАЖА</h2><p class="small">Выбирай внешний вид своего оперативника.</p><div class="grid">'+skins.map((s,i)=>`<div class="card"><div style="height:55px;background:#${s.color.toString(16).padStart(6,'0')};border-radius:10px"></div><b>${s.name}</b><p>${s.price===0?'Бесплатно':s.price+' UC'}</p><button onclick="selectSkin(${i})">${data.skin===i?'НАДЕТ':'ВЫБРАТЬ / КУПИТЬ'}</button></div>`).join('')+'</div>';
+ }
+ if(which==='inventory'){
+  c.innerHTML='<h2>ИНВЕНТАРЬ</h2><p>Открытые скины: '+data.owned.length+'</p><p>Предметы базы:</p>'+
+  (data.items.map(x=>'<div class="card">'+x+'</div>').join('')||'<p class="small">Пока пусто.</p>');
+ }
+ if(which==='base'){
+  c.innerHTML='<h2>МОЯ БАЗА</h2><p>Уровень: '+data.level+'</p><p>Опыт: '+data.xp+'</p><p>Выполнено миссий: '+data.completed.length+'/'+missions.length+'</p><p>Куплено предметов: '+data.items.length+'</p><button onclick="goBase()">ВЕРНУТЬСЯ НА БАЗУ</button>';
+ }
+ if(which==='profile'){
+  c.innerHTML='<h2>ПРОФИЛЬ ИГРОКА</h2><div class="card">PROJECT UNKNOWN<br>Уровень: '+data.level+'<br>UC: '+data.coins+'<br>XP: '+data.xp+'</div><p class="small">Локальное сохранение на этом устройстве.</p><button onclick="resetGame()">СБРОСИТЬ ПРОГРЕСС</button>';
+ }
 }
-function buySkin(id){
- let s=skins.find(x=>x.id===id);if(!s||data.ownedSkins.includes(id))return;
- if(data.coins<s.price){toast('Недостаточно UC');return}
- data.coins-=s.price;data.ownedSkins.push(id);data.skin=id;update();toast('Скин открыт: '+s.name);skinsPage();
+window.enterLocation=id=>{
+ currentLocation=id;closeScreen();buildWorld();
+ toast('Локация загружена');
+};
+window.goBase=()=>{
+ currentLocation='base';closeScreen();buildWorld();
+};
+window.buyItem=i=>{
+ const p=products[i];if(data.coins<p.price){toast('Недостаточно UC');return;}
+ data.coins-=p.price;data.items.push(p.name);persist();
+ toast('Предмет куплен!');openScreen('shop');
+};
+window.selectSkin=i=>{
+ if(!data.owned.includes(i)){
+  if(data.coins<skins[i].price){toast('Недостаточно UC');return;}
+  data.coins-=skins[i].price;data.owned.push(i);
+ }
+ data.skin=i;setSkin();persist();toast('Скин экипирован');openScreen('skins');
+};
+window.resetGame=()=>{
+ if(!confirm('Точно сбросить весь прогресс?'))return;
+ localStorage.removeItem(saveKey);location.reload();
+};
+window.closeScreen=()=>{$('screen').style.display='none';};
+const joy=$('joy'),stick=$('stick');
+let joyActive=false,joyRect;
+function joyMove(e){
+ const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let dx=e.clientX-cx,dy=e.clientY-cy;
+ const max=38,len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max;}
+ stick.style.transform=`translate(${dx}px,${dy}px)`;
+ moveX=dx/max;moveY=dy/max;
 }
-function applySkin(id){if(!data.ownedSkins.includes(id))return;data.skin=id;persist();toast('Оформление применено');skinsPage()}
-function checkAchievements(){
- let list=[
- ['first','Первый шаг',data.solved>=1,100],
- ['five','Опытный агент',data.solved>=5,250],
- ['allmissions','Мастер миссий',data.solved>=12,700],
- ['builder','Строитель',data.placements.length>=5,200],
- ['collector','Коллекционер',data.owned.length>=10,300],
- ['rich','Богатство',data.coins>=3000,350],
- ['level5','Уровень 5',level()>=5,300]
- ];
- list.forEach(a=>{if(a[2]&&!data.achievements.includes(a[0])){data.achievements.push(a[0]);data.coins+=a[3];toast('Достижение: '+a[1]+'! +'+a[3]+' UC')}});
- update();
+joy.addEventListener('pointerdown',e=>{joyActive=true;joy.setPointerCapture(e.pointerId);joyMove(e);});
+joy.addEventListener('pointermove',e=>{if(joyActive)joyMove(e);});
+function joyEnd(){joyActive=false;moveX=0;moveY=0;stick.style.transform='';}
+joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+rendererCameraControls();
+function rendererCameraControls(){
+ $('game').addEventListener('pointerdown',e=>{
+  if(e.clientX<150&&e.clientY>innerHeight-170)return;
+  cameraTouch=e.pointerId;lastTouchX=e.clientX;
+ });
+ $('game').addEventListener('pointermove',e=>{
+  if(cameraTouch===e.pointerId){
+   yaw-=(e.clientX-lastTouchX)*.008;lastTouchX=e.clientX;
+  }
+ });
+ $('game').addEventListener('pointerup',e=>{if(cameraTouch===e.pointerId)cameraTouch=null;});
 }
-function achievementsPage(){
- let list=[
- ['first','Первый шаг','Выполни 1 миссию',data.solved>=1],
- ['five','Опытный агент','Выполни 5 миссий',data.solved>=5],
- ['allmissions','Мастер миссий','Выполни все 12 миссий',data.solved>=12],
- ['builder','Строитель','Установи 5 предметов',data.placements.length>=5],
- ['collector','Коллекционер','Купи 10 предметов',data.owned.length>=10],
- ['rich','Богатство','Накопи 3000 UC',data.coins>=3000],
- ['level5','Уровень 5','Достигни 5 уровня',level()>=5]
- ];
- $('page').innerHTML=`<div class="section-title">/// ДОСТИЖЕНИЯ АГЕНТА</div><div class="panel"><h2>Открыто: ${data.achievements.length}/${list.length}</h2>
- ${list.map(a=>`<div class="item"><div class="symbol">${data.achievements.includes(a[0])?'🏆':'🔒'}</div><div class="item-info"><b>${a[1]}</b><small>${a[2]}</small></div><b class="${data.achievements.includes(a[0])?'good':''}">${data.achievements.includes(a[0])?'ОТКРЫТО':'ЗАКРЫТО'}</b></div>`).join('')}
- </div>`;
-}
-function more(){
- $('page').innerHTML=`<div class="section-title">/// ДОПОЛНИТЕЛЬНЫЕ СИСТЕМЫ</div>
- <div class="grid">
- <div class="card"><div class="symbol">🎨</div><h3>Скины базы</h3><p>12 вариантов оформления.</p><button class="btn wide" onclick="skinsPage()">Открыть</button></div>
- <div class="card"><div class="symbol">🏆</div><h3>Достижения</h3><p>Награды за твои успехи.</p><button class="btn wide" onclick="achievementsPage()">Открыть</button></div>
- <div class="card"><div class="symbol">📚</div><h3>Архив</h3><p>Все выполненные миссии.</p><button class="btn wide" onclick="archivePage()">Открыть</button></div>
- <div class="card"><div class="symbol">🗺️</div><h3>Карта мира</h3><p>Исследуй доступные зоны.</p><button class="btn wide" onclick="mapPage()">Открыть</button></div>
- <div class="card"><div class="symbol">📡</div><h3>GLITCH</h3><p>Случайное событие системы.</p><button class="btn wide" onclick="glitch()">Проверить</button></div>
- <div class="card"><div class="symbol">🎁</div><h3>Скрытая находка</h3><p>Найди секретную награду.</p><button class="btn wide" onclick="secret()">Искать</button></div>
- </div>
- <div class="panel"><h2>Сохранение</h2><p>Прогресс хранится в памяти браузера на этом устройстве. Очистка данных сайта может удалить сохранение.</p><button class="btn secondary wide" onclick="exportSave()">Экспортировать сохранение</button><button class="btn secondary wide" onclick="importSave()">Импортировать сохранение</button></div>`;
-}
-function archivePage(){
- $('page').innerHTML=`<div class="panel"><h2>Секретный архив</h2>${data.archive.length?data.archive.map(x=>`<div class="item"><span>📄</span><b>${x}</b></div>`).join(''):'<p>Архив пока пуст. Выполни первую миссию.</p>'}</div>`;
-}
-function mapPage(){
- $('page').innerHTML=`<div class="panel"><div class="eyebrow">WORLD MAP</div><h2>Карта неизвестного мира</h2><div class="grid">
- <div class="card"><div class="symbol">🏢</div><h3>Штаб</h3><p class="good">Доступ открыт</p></div>
- <div class="card"><div class="symbol">🧪</div><h3>Лаборатория</h3><p class="good">Доступ открыт</p></div>
- <div class="card"><div class="symbol">🌌</div><h3>Зона X</h3><p>Скоро будет доступна</p></div>
- <div class="card"><div class="symbol">🔒</div><h3>Сектор 09</h3><p>Заблокирован</p></div></div></div>`;
-}
-function glitch(){
- let a=['ОБНАРУЖЕН НЕИЗВЕСТНЫЙ СИГНАЛ','НАЙДЕН СКРЫТЫЙ ФРАГМЕНТ','СЕКТОР 09 ОТПРАВИЛ СООБЩЕНИЕ','СВЯЗЬ С ЦЕНТРОМ ВОССТАНОВЛЕНА'];
- $('page').innerHTML=`<div class="panel"><div class="eyebrow">WARNING // GLITCH EVENT</div><h2>${a[Math.floor(Math.random()*a.length)]}</h2><p>Случайное событие игровой системы.</p><div class="symbol">📡</div></div>`;
-}
-function secret(){
- if(data.hidden){toast('Секрет уже найден');return}
- data.hidden=true;addCoins(50);addXP(10);toast('Секрет найден! +50 UC и +10 XP');more();
-}
-function exportSave(){
- let obj={data,version:5};let blob=new Blob([JSON.stringify(obj)],{type:'application/json'}),url=URL.createObjectURL(blob);
- let a=document.createElement('a');a.href=url;a.download='project-unknown-save.json';a.click();URL.revokeObjectURL(url);toast('Файл сохранения подготовлен');
-}
-function importSave(){
- let input=document.createElement('input');input.type='file';input.accept='.json,application/json';
- input.onchange=async()=>{try{let obj=JSON.parse(await input.files[0].text());if(!obj.data)throw 0;
- Object.keys(data).forEach(k=>{if(obj.data[k]!==undefined)data[k]=obj.data[k]});persist();update();toast('Сохранение загружено');go('home')
- }catch(e){toast('Не удалось прочитать файл сохранения')}};
- input.click();
-}
-update();checkAchievements();home();
+window.addEventListener('resize',()=>{
+ if(!renderer)return;
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+init();
 </script>
 </body>
- </html>
+</html>
