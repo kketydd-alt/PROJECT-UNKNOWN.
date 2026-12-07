@@ -3,218 +3,451 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090d">
-<title>PROJECT UNKNOWN</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0f">
+<title>PROJECT UNKNOWN 3.0</title>
 <style>
-:root {
-  --red:#ff304f;
-  --bg:#08090d;
-  --panel:#12151d;
-  --text:#f3f4f8;
-  --muted:#9299a9;
+:root{
+ --bg:#090a0f;--panel:#141722;--panel2:#1b2030;
+ --red:#ff3154;--gold:#ffc96b;--text:#f4f5fa;
+ --muted:#9299aa;--green:#5de6a1;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:
- radial-gradient(ellipse at 50% -20%,#4b1425 0%,transparent 55%),
- var(--bg);
- color:var(--text);font-family:Arial,sans-serif;
- min-height:100vh;overflow-x:hidden;
+ margin:0;background:radial-gradient(ellipse at 50% -15%,#541528 0%,transparent 50%),var(--bg);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
 }
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background-image:linear-gradient(#ffffff05 1px,transparent 1px),
- linear-gradient(90deg,#ffffff05 1px,transparent 1px);
- background-size:40px 40px;mask-image:linear-gradient(to bottom,black,transparent);
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+ background-size:38px 38px;
 }
+button{font:inherit}
 header{
- position:sticky;top:0;z-index:5;
- display:flex;justify-content:space-between;align-items:center;
- padding:17px 5%;background:#090a0ddd;
- backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;
+ position:sticky;top:0;z-index:10;background:#090a0fee;
+ backdrop-filter:blur(18px);border-bottom:1px solid #ffffff15;
+ padding:15px max(4%,env(safe-area-inset-left));
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
 }
-.logo{font-weight:900;letter-spacing:2px}
+.logo{font-size:14px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--red)}
-.status{font-size:11px;color:#67e6a1;letter-spacing:1px}
-main{width:min(1050px,92%);margin:auto;padding:45px 0 80px}
-.hero{text-align:center;padding:35px 0 40px}
-.eyebrow{color:var(--red);letter-spacing:4px;font-size:11px}
-h1{font-size:clamp(35px,8vw,68px);margin:17px 0 10px;letter-spacing:3px}
-h1 span{color:var(--red);text-shadow:0 0 30px #ff304f88}
-.subtitle{color:var(--muted);font-size:14px;line-height:1.7}
-.orb{
- width:145px;height:145px;margin:30px auto;
- border-radius:50%;display:grid;place-items:center;
- background:radial-gradient(circle at 35% 30%,#ff8595,#a40e30 30%,#260b19 70%);
- box-shadow:0 0 35px #ff304f55,inset -15px -15px 30px #0009;
- animation:float 4s ease-in-out infinite;
+.balance{
+ background:#241722;border:1px solid #ff315455;padding:10px 13px;
+ border-radius:12px;color:var(--gold);font-weight:bold;white-space:nowrap;
 }
-.orb span{font-size:49px;text-shadow:0 0 20px white}
-@keyframes float{50%{transform:translateY(-12px) rotate(8deg)}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 35px}
-.stat,.panel,.mission{
- background:linear-gradient(145deg,#191d28,#10121a);
- border:1px solid #ffffff13;border-radius:17px;padding:19px;
- box-shadow:0 12px 35px #0005;
+main{width:min(1050px,92%);margin:auto;padding:28px 0 65px}
+.hero{text-align:center;padding:20px 0 25px}
+.eyebrow{color:var(--red);font-size:10px;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(32px,8vw,62px);letter-spacing:2px;margin:15px 0}
+h1 span{color:var(--red);text-shadow:0 0 28px #ff315477}
+.sub{font-size:13px;color:var(--muted);line-height:1.7}
+.core{
+ width:130px;height:130px;margin:22px auto;
+ display:grid;place-items:center;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ff9ba9,#b41135 38%,#260b18 75%);
+ box-shadow:0 0 40px #ff315466,inset -15px -18px 30px #0009;
+ animation:float 4s ease-in-out infinite;
+ border:1px solid #ff9ba966;
+}
+.core span{font-size:46px;text-shadow:0 0 20px white}
+@keyframes float{50%{transform:translateY(-9px) rotate(8deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat,.panel,.card{
+ background:linear-gradient(145deg,#1b2030,#11141d);
+ border:1px solid #ffffff13;border-radius:17px;padding:17px;
+ box-shadow:0 10px 30px #0005;
 }
 .stat{text-align:center}
-.stat b{font-size:24px;color:var(--red)}
-.stat small{display:block;color:var(--muted);margin-top:7px}
-.section-title{font-size:13px;letter-spacing:2px;color:#aeb4c3;margin:35px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.mission{
- cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;
+.stat b{font-size:23px;color:var(--red)}
+.stat small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.nav{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:11px;margin:25px 0 28px;
+}
+.nav button,.btn{
+ min-height:49px;border-radius:12px;padding:13px 10px;
+ border:1px solid #ffffff20;background:#171b27;color:white;
+ cursor:pointer;font-weight:bold;font-size:12px;
+ transition:transform .18s,border-color .18s,filter .18s;
+ touch-action:manipulation;
+}
+.nav button.active,.btn.primary{
+ background:linear-gradient(135deg,#ed254b,#8c102e);
+ border-color:#ff667e88;box-shadow:0 5px 22px #ff31542c;
+}
+.nav button:active,.btn:active,.card:active{transform:scale(.97)}
+.nav button:hover,.btn:hover{border-color:#ff526b;filter:brightness(1.13)}
+.section-title{font-size:12px;letter-spacing:2px;color:#aeb5c5;margin:25px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{min-width:0;transition:.2s}
+.card h3{font-size:15px;margin:8px 0}
+.card p{font-size:12px;color:var(--muted);line-height:1.65}
+.symbol{font-size:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.wide{width:100%;margin-top:10px}
+.btn.secondary{background:#ffffff09;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:15px}
+.actions .btn{flex:1;min-width:120px}
+.panel{margin-top:18px}
+.panel h2{font-size:19px;margin:5px 0 12px}
+.panel p{font-size:13px;line-height:1.7;color:var(--muted)}
+.hidden{display:none!important}
+.item{
+ display:flex;align-items:center;gap:12px;padding:13px 0;
+ border-bottom:1px solid #ffffff12;
+}
+.item:last-child{border:0}
+.item .symbol{font-size:27px;min-width:35px}
+.item-info{flex:1;min-width:0}
+.item-info b{font-size:13px}
+.item-info small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.item .btn{min-width:92px}
+input{
+ width:100%;padding:15px;background:#090c13;border:1px solid #ffffff25;
+ color:white;border-radius:11px;font-size:16px;margin:10px 0;
+}
+.notice{padding:13px;border-radius:11px;background:#ff315414;border:1px solid #ff315433;color:#ff9aaa;font-size:12px;line-height:1.6;margin:12px 0}
+.good{color:var(--green)!important}
+.progress{height:9px;border-radius:20px;background:#ffffff12;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#ff3154,#ff9c70);border-radius:20px}
+.room{
+ min-height:270px;border:1px solid #ff315455;border-radius:17px;padding:20px;
+ background:radial-gradient(ellipse at 50% 30%,#522034,#171421 55%,#0c0e15);
  position:relative;overflow:hidden;
 }
-.mission:active,.btn:active{transform:scale(.96) translateY(2px)}
-.mission:hover{transform:translateY(-4px);border-color:#ff304f88;box-shadow:0 12px 35px #ff304f18}
-.mission .symbol{font-size:27px;margin-bottom:12px}
-.mission h3{margin:0 0 8px;font-size:16px}
-.mission p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
-.btn{
- border:1px solid #ff526b88;color:white;
- background:linear-gradient(135deg,#e51e42,#8f102a);
- padding:14px 20px;border-radius:11px;font-weight:bold;
- cursor:pointer;transition:.2s;box-shadow:0 5px 22px #ff304f30;
+.room:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(transparent 95%,#ff526b33 96%),linear-gradient(90deg,transparent 95%,#ff526b22 96%);
+ background-size:28px 28px;opacity:.5;
 }
-.btn:hover{filter:brightness(1.2)}
-.btn.secondary{background:#ffffff08;border-color:#ffffff20;box-shadow:none}
-.panel{margin-top:20px}
-.panel h2{font-size:18px}
-.panel p{color:var(--muted);font-size:14px;line-height:1.7}
-.hidden{display:none!important}
-input{
- width:100%;padding:14px;background:#090b11;border:1px solid #ffffff25;
- color:white;border-radius:10px;font-size:16px;margin:12px 0;
+.room-content{position:relative;z-index:1;text-align:center}
+.room-floor{font-size:55px;margin:20px 0 12px;filter:drop-shadow(0 0 14px #ff315477)}
+.room-items{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:15px}
+.room-items span{font-size:30px;padding:12px;background:#ffffff0d;border:1px solid #ffffff20;border-radius:13px}
+footer{text-align:center;color:#656d7d;font-size:10px;padding:30px}
+#toast{
+ position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
+ background:#252b39;border:1px solid #ff526b77;color:white;
+ border-radius:12px;padding:13px 18px;font-size:13px;
+ opacity:0;pointer-events:none;transition:.25s;z-index:30;
+ max-width:90%;text-align:center;
 }
-#message{min-height:24px;color:#ff7185;font-size:13px}
-footer{text-align:center;color:#626978;font-size:11px;padding:30px}
-@media(max-width:600px){
- main{padding-top:25px}.grid{grid-template-columns:1fr}
- .stats{gap:7px}.stat{padding:13px 5px}
- .stat b{font-size:20px}.stat small{font-size:10px}
- header{padding:15px 4%}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.nav{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:500px){
+ main{width:92%;padding-top:20px}
+ .grid{grid-template-columns:1fr}
+ .stats{gap:7px}.stat{padding:13px 4px}
+ .stat b{font-size:20px}.stat small{font-size:9px}
+ .nav{gap:10px}.nav button{font-size:11px;min-height:52px}
+ .item{gap:8px}.item .btn{min-width:80px;padding:11px 8px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important}
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
 <header>
  <div class="logo">PROJECT <span>UNKNOWN</span></div>
- <div class="status">● SYSTEM ONLINE</div>
+ <div class="balance">◈ <span id="coins">0</span> UC</div>
 </header>
+
 <main>
- <section class="hero">
-  <div class="eyebrow">CLASSIFIED NETWORK // 001</div>
-  <div class="orb"><span>?</span></div>
-  <h1>PROJECT <span>UNKNOWN</span></h1>
-  <div class="subtitle">Ты получил доступ к закрытой системе.<br>Неизвестно, кто её создал. Теперь всё зависит от тебя.</div>
-  <button class="btn" onclick="openCase()">НАЧАТЬ РАССЛЕДОВАНИЕ</button>
- </section>
+<section class="hero" id="homeHero">
+ <div class="eyebrow">CLASSIFIED NETWORK // VERSION 3.0</div>
+ <div class="core"><span>?</span></div>
+ <h1>PROJECT <span>UNKNOWN</span></h1>
+ <div class="sub">Секретная система активирована.<br>Твоя история начинается здесь.</div>
+</section>
 
- <section class="stats">
-  <div class="stat"><b id="level">1</b><small>УРОВЕНЬ</small></div>
-  <div class="stat"><b id="xp">0</b><small>ОПЫТ XP</small></div>
-  <div class="stat"><b id="solved">0</b><small>ДЕЛА РЕШЕНЫ</small></div>
- </section>
+<section class="stats">
+ <div class="stat"><b id="level">1</b><small>УРОВЕНЬ</small></div>
+ <div class="stat"><b id="xp">0</b><small>ОПЫТ XP</small></div>
+ <div class="stat"><b id="solved">0</b><small>ДЕЛА РЕШЕНЫ</small></div>
+</section>
 
- <div class="section-title">/// ЦЕНТР УПРАВЛЕНИЯ</div>
- <section class="grid">
-  <div class="mission" onclick="openCase()">
-   <div class="symbol">🕵️</div><h3>Расследования</h3>
-   <p>Изучай дела и находи правильные ответы.</p>
-  </div>
-  <div class="mission" onclick="openCipher()">
-   <div class="symbol">🔐</div><h3>Шифры</h3>
-   <p>Расшифровывай секретные сообщения.</p>
-  </div>
-  <div class="mission" onclick="openArchive()">
-   <div class="symbol">📁</div><h3>Архив</h3>
-   <p>Твои найденные документы и открытия.</p>
-  </div>
-  <div class="mission" onclick="openProfile()">
-   <div class="symbol">🏆</div><h3>Профиль</h3>
-   <p>Уровень, опыт и достижения.</p>
-  </div>
- </section>
+<nav class="nav" id="nav">
+ <button class="active" data-page="home">⌂ Главная</button>
+ <button data-page="cases">⌕ Дела</button>
+ <button data-page="shop">◈ Магазин</button>
+ <button data-page="room">▣ Комната</button>
+ <button data-page="inventory">▤ Инвентарь</button>
+ <button data-page="more">✦ Ещё</button>
+</nav>
 
- <section id="workspace" class="panel hidden">
-  <div id="workContent"></div>
- </section>
+<section id="page"></section>
 </main>
-<footer>PROJECT UNKNOWN © 2026 // ALL SYSTEMS OPERATIONAL</footer>
+<footer>PROJECT UNKNOWN // YOUR WORLD. YOUR STORY.</footer>
+<div id="toast"></div>
 
 <script>
 const $=id=>document.getElementById(id);
-let xp=Number(localStorage.getItem('pu_xp')||0);
-let solved=Number(localStorage.getItem('pu_solved')||0);
-let archive=JSON.parse(localStorage.getItem('pu_archive')||'[]');
-let completed=JSON.parse(localStorage.getItem('pu_completed')||'[]');
+const get=(key,def)=>{try{let v=localStorage.getItem('pu3_'+key);return v===null?def:JSON.parse(v)}catch(e){return def}};
+const save=(key,val)=>localStorage.setItem('pu3_'+key,JSON.stringify(val));
 
+let data={
+ coins:get('coins',250),
+ xp:get('xp',0),
+ solved:get('solved',0),
+ owned:get('owned',[]),
+ equipped:get('equipped',[]),
+ completed:get('completed',[]),
+ archive:get('archive',[]),
+ cards:get('cards',[]),
+ daily:get('daily',''),
+ hidden:get('hidden',false),
+ best:get('best',0)
+};
+
+const products=[
+ {id:'lamp',name:'Неоновое освещение',price:150,icon:'💡',desc:'Красная подсветка комнаты'},
+ {id:'pc',name:'Компьютер агента',price:300,icon:'🖥️',desc:'Рабочая станция'},
+ {id:'desk',name:'Голографический стол',price:500,icon:'🗺️',desc:'Интерактивная карта'},
+ {id:'chair',name:'Премиальное кресло',price:700,icon:'🪑',desc:'Комфорт агента'},
+ {id:'safe',name:'Секретный сейф',price:1000,icon:'🔐',desc:'Хранилище коллекции'},
+ {id:'holo',name:'3D-голограмма',price:1500,icon:'🔮',desc:'Голографический проектор'},
+ {id:'lab',name:'Лаборатория',price:2500,icon:'🧪',desc:'Секретная исследовательская зона'},
+ {id:'legend',name:'Легендарный интерьер',price:5000,icon:'👑',desc:'Особый стиль комнаты'}
+];
+
+const cases=[
+ {id:'case1',title:'Исчезнувший сигнал',desc:'На станции обнаружили неизвестный сигнал. Первое сообщение пришло в 08:00, второе — в 08:05. Что произошло раньше?',answers:['Система сообщила о работе','Обнаружен неизвестный сигнал','Проверка источника'],correct:0,reward:60},
+ {id:'case2',title:'Три терминала',desc:'Три терминала показывают числа: 2, 4 и 8. Какое число логично продолжает последовательность?',answers:['10','12','16'],correct:2,reward:70},
+ {id:'case3',title:'Потерянный документ',desc:'Документ лежит в архиве, но доступ к нему закрыт. У тебя есть ключ, который подходит только к архивной двери. Что нужно сделать?',answers:['Искать другую дверь','Открыть архив','Удалить документ'],correct:1,reward:80},
+ {id:'case4',title:'Последний код',desc:'В последовательности 1, 1, 2, 3, 5, 8 какое число будет следующим?',answers:['11','13','15'],correct:1,reward:100}
+];
+
+function persist(){
+ for(let k in data)save(k,data[k]);
+}
+function level(){return Math.floor(data.xp/100)+1}
 function update(){
- $('xp').textContent=xp;
- $('solved').textContent=solved;
- $('level').textContent=Math.floor(xp/100)+1;
- localStorage.setItem('pu_xp',xp);
- localStorage.setItem('pu_solved',solved);
- localStorage.setItem('pu_archive',JSON.stringify(archive));
- localStorage.setItem('pu_completed',JSON.stringify(completed));
+ $('coins').textContent=data.coins.toLocaleString('ru-RU');
+ $('xp').textContent=data.xp;
+ $('level').textContent=level();
+ $('solved').textContent=data.solved;
+ persist();
 }
-function show(html){
- $('workspace').classList.remove('hidden');
- $('workContent').innerHTML=html;
- $('workspace').scrollIntoView({behavior:'smooth',block:'center'});
+let toastTimer;
+function toast(s){
+ let t=$('toast');t.textContent=s;t.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300);
 }
-function reward(id,title){
- if(completed.includes(id))return 'Это дело уже решено.';
- completed.push(id);solved++;xp+=50;
- archive.push(title);update();return 'Верно! +50 XP. Дело добавлено в архив.';
+function addCoins(n){data.coins+=n;update()}
+function addXP(n){data.xp+=n;update()}
+function complete(id,title,reward){
+ if(data.completed.includes(id)){toast('Это задание уже выполнено');return false}
+ data.completed.push(id);data.solved++;
+ data.archive.push(title);
+ addCoins(reward);addXP(50);update();
+ toast('Задание выполнено! +'+reward+' UC и +50 XP');
+ return true;
 }
-function openCase(){
- show(`<div class="eyebrow">CASE FILE // 001</div>
- <h2>Исчезнувший сигнал</h2>
- <p>Исследовательская станция отправила три сообщения:</p>
- <p>08:00 — «Система работает»<br>08:05 — «Обнаружен неизвестный сигнал»<br>08:10 — «Необходимо проверить источник»</p>
- <p><b>Вопрос:</b> Что произошло первым?</p>
- <button class="btn secondary" onclick="caseAnswer(1)">Система работает</button>
- <button class="btn secondary" onclick="caseAnswer(2)">Обнаружен сигнал</button>
- <button class="btn secondary" onclick="caseAnswer(3)">Станция отключилась</button>
- <p id="message"></p>`);
+function go(page){
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='home')home();
+ if(page==='cases')showCases();
+ if(page==='shop')shop();
+ if(page==='room')room();
+ if(page==='inventory')inventory();
+ if(page==='more')more();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-function caseAnswer(n){
- if(n===1){
- $('message').textContent=reward('case001','Исчезнувший сигнал');
- }else{$('message').textContent='Неверно. Внимательно изучи временные отметки.';}
+$('nav').addEventListener('click',e=>{
+ let b=e.target.closest('button[data-page]');
+ if(b)go(b.dataset.page);
+});
+function home(){
+ $('page').innerHTML=`
+ <div class="section-title">/// ЦЕНТР УПРАВЛЕНИЯ</div>
+ <div class="grid">
+ <div class="card"><div class="symbol">🕵️</div><h3>Расследования</h3><p>Новые дела и награды.</p><button class="btn wide" onclick="go('cases')">Открыть дела</button></div>
+ <div class="card"><div class="symbol">◈</div><h3>Магазин</h3><p>Покупай предметы за UC.</p><button class="btn wide" onclick="go('shop')">Открыть магазин</button></div>
+ <div class="card"><div class="symbol">▣</div><h3>Комната агента</h3><p>Создай собственную базу.</p><button class="btn wide" onclick="go('room')">Войти в комнату</button></div>
+ <div class="card"><div class="symbol">🎁</div><h3>Ежедневная награда</h3><p>Забирай монеты каждый день.</p><button class="btn wide" onclick="dailyReward()">Получить награду</button></div>
+ </div>
+ <div class="panel"><div class="eyebrow">DAILY TRANSMISSION</div><h2>Сообщение системы</h2><p>Агент, твоя задача — исследовать неизвестное, находить улики и развивать базу. Новые возможности ждут за каждым открытым делом.</p></div>
+ <div class="panel"><h2>Прогресс уровня</h2><p>${data.xp%100} / 100 XP до следующего уровня</p><div class="progress"><div style="width:${data.xp%100}%"></div></div></div>`;
 }
-function openCipher(){
- show(`<div class="eyebrow">ENCRYPTED MESSAGE // 001</div>
- <h2>Секретный шифр</h2>
+function dailyReward(){
+ let today=new Date().toLocaleDateString('en-CA');
+ if(data.daily===today){toast('Сегодня награда уже получена');return}
+ data.daily=today;addCoins(100);addXP(15);
+ toast('Ежедневная награда: +100 UC и +15 XP');
+}
+function showCases(){
+ $('page').innerHTML=`<div class="section-title">/// ЦЕНТР РАССЛЕДОВАНИЙ</div>
+ <div class="grid">${cases.map((c,i)=>`
+ <div class="card">
+ <div class="symbol">${data.completed.includes(c.id)?'✅':'📁'}</div>
+ <h3>${c.title}</h3><p>${c.desc}</p>
+ <p>Награда: <b style="color:var(--gold)">${c.reward} UC</b></p>
+ <button class="btn wide ${data.completed.includes(c.id)?'secondary':'primary'}" onclick="playCase(${i})">${data.completed.includes(c.id)?'Просмотрено':'Начать дело'}</button>
+ </div>`).join('')}</div>
+ <div id="caseArea"></div>`;
+}
+function playCase(i){
+ let c=cases[i];
+ $('caseArea').innerHTML=`<div class="panel">
+ <div class="eyebrow">CASE // ${String(i+1).padStart(3,'0')}</div><h2>${c.title}</h2><p>${c.desc}</p>
+ ${c.answers.map((a,j)=>`<button class="btn secondary wide" onclick="answerCase(${i},${j})">${a}</button>`).join('')}
+ <p id="caseMsg"></p></div>`;
+ $('caseArea').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function answerCase(i,j){
+ let c=cases[i],m=$('caseMsg');
+ if(data.completed.includes(c.id)){m.textContent='Это дело уже завершено.';return}
+ if(j===c.correct){complete(c.id,c.title,c.reward);m.textContent='Правильный ответ! Дело закрыто.';m.className='good';}
+ else{m.textContent='Пока неверно. Попробуй ещё раз.';}
+}
+function shop(){
+ $('page').innerHTML=`<div class="section-title">/// BLACK MARKET — ИГРОВОЙ МАГАЗИН</div>
+ <div class="notice">Покупки совершаются только за игровые UC. Это внутриигровая валюта без реальной денежной стоимости.</div>
+ <div class="grid">${products.map(p=>{
+ let owned=data.owned.includes(p.id);
+ return `<div class="card">
+ <div class="symbol">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p>
+ <p style="color:var(--gold);font-weight:bold">◈ ${p.price.toLocaleString('ru-RU')} UC</p>
+ <button class="btn wide ${owned?'secondary':'primary'}" ${owned?'disabled':''} onclick="buy('${p.id}')">${owned?'Уже куплено':'Купить'}</button>
+ </div>`;
+ }).join('')}</div>`;
+}
+function buy(id){
+ let p=products.find(x=>x.id===id);
+ if(!p||data.owned.includes(id))return;
+ if(data.coins<p.price){toast('Недостаточно UC! Выполняй задания.');return}
+ data.coins-=p.price;data.owned.push(id);data.equipped.push(id);
+ update();toast('Куплено: '+p.name);
+ shop();
+}
+function room(){
+ let installed=data.equipped.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+ $('page').innerHTML=`<div class="section-title">/// ЛИЧНАЯ БАЗА АГЕНТА</div>
+ <div class="room"><div class="room-content">
+ <div class="eyebrow">AGENT HEADQUARTERS</div>
+ <h2>ТВОЯ КОМНАТА</h2>
+ <div class="room-floor">🛸</div>
+ <div class="room-items">${installed.length?installed.map(p=>`<span title="${p.name}">${p.icon}</span>`).join(''):'<span>🪑</span><span>💻</span>'}</div>
+ <p>${installed.length} установленных улучшений</p>
+ </div></div>
+ <div class="panel"><h2>Установленные предметы</h2>
+ ${installed.length?installed.map(p=>`<div class="item"><div class="symbol">${p.icon}</div><div class="item-info"><b>${p.name}</b><small>Установлено в комнате</small></div><button class="btn secondary" onclick="removeItem('${p.id}')">Снять</button></div>`).join(''):'<p>Пока пусто. Посети магазин и купи первые улучшения.</p>'}
+ <button class="btn wide" onclick="go('shop')">Перейти в магазин</button></div>`;
+}
+function removeItem(id){
+ data.equipped=data.equipped.filter(x=>x!==id);update();room();toast('Предмет убран в инвентарь');
+}
+function inventory(){
+ $('page').innerHTML=`<div class="section-title">/// ИНВЕНТАРЬ АГЕНТА</div>
+ <div class="panel"><h2>Твои предметы</h2>
+ ${data.owned.length?data.owned.map(id=>{
+ let p=products.find(x=>x.id===id),on=data.equipped.includes(id);
+ return `<div class="item"><div class="symbol">${p.icon}</div><div class="item-info"><b>${p.name}</b><small>${on?'Установлено':'В инвентаре'}</small></div><button class="btn ${on?'secondary':'primary'}" onclick="toggleItem('${id}')">${on?'Снять':'Установить'}</button></div>`;
+ }).join(''):'<p>Инвентарь пуст. Купи первые предметы в магазине.</p>'}
+ </div>`;
+}
+function toggleItem(id){
+ if(data.equipped.includes(id))data.equipped=data.equipped.filter(x=>x!==id);
+ else data.equipped.push(id);
+ update();inventory();
+}
+function more(){
+ $('page').innerHTML=`
+ <div class="section-title">/// ДОПОЛНИТЕЛЬНЫЕ СИСТЕМЫ</div>
+ <div class="grid">
+ <div class="card"><div class="symbol">🔐</div><h3>Шифры</h3><p>Расшифруй секретное сообщение.</p><button class="btn wide" onclick="cipher()">Открыть</button></div>
+ <div class="card"><div class="symbol">📚</div><h3>Архив</h3><p>Все завершённые расследования.</p><button class="btn wide" onclick="archivePage()">Открыть</button></div>
+ <div class="card"><div class="symbol">🧪</div><h3>Лаборатория</h3><p>Проверь свои знания.</p><button class="btn wide" onclick="lab()">Открыть</button></div>
+ <div class="card"><div class="symbol">🎴</div><h3>Коллекция</h3><p>Собирай особые карточки.</p><button class="btn wide" onclick="collection()">Открыть</button></div>
+ <div class="card"><div class="symbol">🗺️</div><h3>Карта мира</h3><p>Изучай доступные зоны.</p><button class="btn wide" onclick="mapPage()">Открыть</button></div>
+ <div class="card"><div class="symbol">🏆</div><h3>Профиль</h3><p>Твой ранг и достижения.</p><button class="btn wide" onclick="profile()">Открыть</button></div>
+ <div class="card"><div class="symbol">📡</div><h3>GLITCH</h3><p>Случайное событие системы.</p><button class="btn wide" onclick="glitch()">Проверить</button></div>
+ <div class="card"><div class="symbol">🎁</div><h3>Скрытая находка</h3><p>Попробуй найти секрет.</p><button class="btn wide" onclick="secret()">Искать</button></div>
+ </div>
+ <div class="panel"><h2>Звук интерфейса</h2><p>Звуки нажатий можно включить или выключить.</p><button class="btn secondary" onclick="soundToggle()">Звук: ${get('sound',false)?'ВКЛ':'ВЫКЛ'}</button></div>`;
+}
+function cipher(){
+ $('page').innerHTML=`<div class="panel"><div class="eyebrow">ENCRYPTED MESSAGE</div><h2>Секретный шифр</h2>
  <p>Каждая буква заменена следующей буквой алфавита. Расшифруй слово:</p>
- <h1 style="color:var(--red)">МБС</h1>
- <input id="cipherInput" placeholder="Введи ответ..." autocomplete="off">
- <button class="btn" onclick="checkCipher()">РАСШИФРОВАТЬ</button>
- <p id="message"></p>`);
+ <h1 style="color:var(--red)">МБС</h1><input id="cipherAnswer" placeholder="Введи ответ">
+ <button class="btn wide" onclick="checkCipher()">Проверить</button><p id="cipherMsg"></p></div>`;
 }
 function checkCipher(){
- let answer=$('cipherInput').value.trim().toLowerCase().replaceAll('ё','е');
- if(answer==='лар'){
-  $('message').textContent=reward('cipher001','Секретный шифр');
- }else{$('message').textContent='Попробуй ещё раз.';}
+ let v=$('cipherAnswer').value.trim().toLowerCase().replaceAll('ё','е');
+ if(v==='лар'){
+ if(complete('cipher1','Первый шифр',90))data.cards.push('Шифровальщик');
+ update();$('cipherMsg').textContent='Код принят! +90 UC';}
+ else $('cipherMsg').textContent='Код не подходит. Попробуй ещё раз.';
 }
-function openArchive(){
- show(`<div class="eyebrow">CLASSIFIED DOCUMENTS</div><h2>Секретный архив</h2>
- ${archive.length?archive.map(x=>'<p>📄 '+x+'</p>').join(''):'<p>Архив пока пуст. Реши первое дело, чтобы открыть документ.</p>'}`);
+function archivePage(){
+ $('page').innerHTML=`<div class="panel"><h2>Секретный архив</h2>
+ ${data.archive.length?data.archive.map(x=>`<div class="item"><span>📄</span><b>${x}</b></div>`).join(''):'<p>Архив пока пуст. Заверши расследование, чтобы получить первый документ.</p>'}
+ </div>`;
 }
-function openProfile(){
- show(`<div class="eyebrow">AGENT PROFILE</div><h2>Твой профиль</h2>
- <p>Уровень: ${Math.floor(xp/100)+1}</p><p>Опыт: ${xp} XP</p>
- <p>Решено дел: ${solved}</p>
- <p>До следующего уровня: ${100-xp%100} XP</p>`);
+function lab(){
+ $('page').innerHTML=`<div class="panel"><div class="eyebrow">RESEARCH LAB</div><h2>Лабораторный тест</h2>
+ <p>Какой объект нужен для наблюдения за далёкими звёздами?</p>
+ <button class="btn secondary wide" onclick="labAnswer(false)">Микроскоп</button>
+ <button class="btn secondary wide" onclick="labAnswer(true)">Телескоп</button>
+ <button class="btn secondary wide" onclick="labAnswer(false)">Компас</button>
+ <p id="labMsg"></p></div>`;
 }
-update();
+function labAnswer(ok){
+ if(ok){if(complete('lab1','Лабораторный тест',75))data.cards.push('Исследователь');$('labMsg').textContent='Верно! Награда получена.'}
+ else $('labMsg').textContent='Не совсем. Подумай ещё.';
+}
+function collection(){
+ $('page').innerHTML=`<div class="panel"><h2>Коллекция агента</h2>
+ ${data.cards.length?data.cards.map(x=>`<div class="item"><span class="symbol">🎴</span><b>${x}</b></div>`).join(''):'<p>Пока нет карточек. Выполняй задания и открывай новые.</p>'}</div>`;
+}
+function mapPage(){
+ $('page').innerHTML=`<div class="panel"><div class="eyebrow">WORLD MAP</div><h2>Карта неизвестного мира</h2>
+ <div class="grid">
+ <div class="card"><div class="symbol">🏢</div><h3>Штаб</h3><p class="good">Доступ открыт</p></div>
+ <div class="card"><div class="symbol">🧪</div><h3>Лаборатория</h3><p class="good">Доступ открыт</p></div>
+ <div class="card"><div class="symbol">🌌</div><h3>Зона X</h3><p>Скоро будет доступна</p></div>
+ <div class="card"><div class="symbol">🔒</div><h3>Сектор 09</h3><p>Неизвестная территория</p></div>
+ </div></div>`;
+}
+function profile(){
+ $('page').innerHTML=`<div class="panel"><div class="eyebrow">AGENT PROFILE</div><h2>Досье агента</h2>
+ <p>Позывной: UNKNOWN-${String(level()).padStart(3,'0')}</p>
+ <p>Ранг: ${level()<3?'Новичок':level()<6?'Исследователь':level()<10?'Эксперт':'Легенда'}</p>
+ <p>Уровень: ${level()}</p><p>Опыт: ${data.xp} XP</p>
+ <p>Монеты: ${data.coins} UC</p><p>Решено дел: ${data.solved}</p>
+ <p>Предметов: ${data.owned.length}</p>
+ <div class="progress"><div style="width:${data.xp%100}%"></div></div></div>`;
+}
+function glitch(){
+ let messages=['СИСТЕМА ОБНАРУЖИЛА НЕИЗВЕСТНЫЙ СИГНАЛ','НАЙДЕН СКРЫТЫЙ ФРАГМЕНТ','СЕКТОР 09 ОТПРАВИЛ СООБЩЕНИЕ','СВЯЗЬ С ЦЕНТРОМ ВОССТАНОВЛЕНА'];
+ let m=messages[Math.floor(Math.random()*messages.length)];
+ $('page').innerHTML=`<div class="panel"><div class="eyebrow">WARNING // GLITCH EVENT</div><h2>${m}</h2><p>Это случайное внутриигровое событие. Проверь систему позже — могут появиться новые сообщения.</p><div class="symbol">📡</div></div>`;
+}
+function secret(){
+ if(data.hidden){toast('Ты уже нашёл эту находку');return}
+ data.hidden=true;addCoins(50);addXP(10);
+ toast('Секрет найден! +50 UC и +10 XP');
+ more();
+}
+function soundToggle(){
+ save('sound',!get('sound',false));more();
+}
+function openSound(){
+ if(!get('sound',false))return;
+ try{
+ let ctx=new (window.AudioContext||window.webkitAudioContext)();
+ let osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.frequency.value=520;gain.gain.value=.025;
+ osc.start();osc.stop(ctx.currentTime+.06);
+ }catch(e){}
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('button'))openSound();
+});
+update();home();
 </script>
 </body>
 </html>
